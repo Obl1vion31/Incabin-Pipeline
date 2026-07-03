@@ -1,0 +1,57 @@
+# Secrets / local runtime config
+.env
+*.key
+**/secrets/**
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dataset archives and extracted raw data
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+0-datasets/sviro/raw/**
+0-datasets/sviro/use_case_candidates/*/*.png
+
+# Keep lightweight dataset documentation and reports
+!0-datasets/README.md
+!0-datasets/sviro/README.md
+!0-datasets/sviro/manifests/**
+!0-datasets/sviro/raw/README.md
+!0-datasets/sviro/use_case_candidates/README.md
+!0-datasets/sviro/use_case_candidates/use_case_candidates_report.md
+
+# Generated LLM outputs / training artifacts
+2-generation/raw_outputs/**
+2-generation/sharegpt/**
+2-generation/quality/**
+2-generation/reports/**
+!2-generation/raw_outputs/.gitkeep
+!2-generation/sharegpt/.gitkeep
+!2-generation/quality/.gitkeep
+!2-generation/reports/.gitkeep
+4-training/runs/**
+4-training/checkpoints/**
+4-training/outputs/**
+5-evaluation/runs/**
+5-evaluation/outputs/**
+
+# Temporary upload / sync staging
+incabin_drive_upload_*/
+*drive_upload*/
+*rclone*
