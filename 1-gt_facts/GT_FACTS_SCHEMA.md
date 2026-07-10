@@ -232,3 +232,53 @@ These flags are geometry facts, not safety diagnoses. Do not translate them dire
 - `06_isofix_child_seat_orientation_candidates`：同上，child/infant seat 相关状态全部进入。
 - `11_out_of_position_candidates`：任一 occupant/person 信号，包括 adult/child/infant 状态、person bbox 或 `persons_summary`。
 - `12_left_objects`：任一后排座位为 `everyday_object`，或 bbox object counts 包含 `everyday_object`。
+
+## Worked Minimal Example
+
+```json
+{
+  "sample_id": "sviro_bmw_x5_random_train_001422",
+  "seat_states": {
+    "left": "empty",
+    "middle": "empty",
+    "right": "empty"
+  },
+  "object_counts": {
+    "person": 0
+  },
+  "suited_cases": [
+    {
+      "case_id": "01_empty_seat",
+      "support_level": "gt_supported",
+      "evidence": ["seat_states.left=empty", "seat_states.middle=empty", "seat_states.right=empty"]
+    }
+  ]
+}
+```
+
+This record supports empty-seat recognition, but it does not support seatbelt, door, pet, sleeping, identity, or emotion claims.
+
+## 最小具体例子
+
+```json
+{
+  "sample_id": "sviro_bmw_x5_random_train_001422",
+  "seat_states": {
+    "left": "empty",
+    "middle": "empty",
+    "right": "empty"
+  },
+  "object_counts": {
+    "person": 0
+  },
+  "suited_cases": [
+    {
+      "case_id": "01_empty_seat",
+      "support_level": "gt_supported",
+      "evidence": ["seat_states.left=empty", "seat_states.middle=empty", "seat_states.right=empty"]
+    }
+  ]
+}
+```
+
+这条记录支持 empty-seat recognition，但不支持 seatbelt、door、pet、sleeping、identity 或 emotion 等判断。

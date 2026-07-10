@@ -1,17 +1,17 @@
-# SVIRO Notes / SVIRO 说明
+# SVIRO Manifests
 
-This folder contains the human-readable notes for the current SVIRO subset.
+This folder stores human-readable notes about package history, extracted files, label meanings, and schema observations.
 
-本目录保存当前 SVIRO 子集的人类可读说明。
+```text
+packages.md       download / upload / extraction notes
+schema_notes.md   file layout, labels, formats, worked source examples
+```
 
-## Files / 文件
+# SVIRO Manifests / SVIRO 清单说明
 
-- `schema_notes.md`: current data inventory, label meanings, file formats, and one worked example with image.
-- `packages.md`: download/upload/extraction history and cleanup logs.
+本目录保存包历史、解压文件、标签含义和 schema 观察等人类可读说明。
 
-- `schema_notes.md`：当前有哪些数据、标签含义、文件格式，以及一个带图片的样例。
-- `packages.md`：下载、上传、解压和清理历史。
-
-For a quick understanding of the dataset, read `schema_notes.md`.
-
-想快速理解数据集，看 `schema_notes.md` 即可。
+```text
+packages.md       下载 / 上传 / 解压记录
+schema_notes.md   文件结构、标签、格式和源数据例子
+```

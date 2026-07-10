@@ -1,12 +1,12 @@
 # In-Cabin Data Line Handoff Status / 车内数据线交接总结
 
-Date: 2026-07-03
+Date: 2026-07-09
 
 ## One-Sentence Status / 一句话进度
 
-SVIRO BMW X5 Random has been organized into raw data, GT Facts, suited-case routing, derived use-case buckets, and image candidate views. The next step is a small GT-grounded CoT/QA pilot, not full training.
+SVIRO BMW X5 Random has progressed from dataset organization to an end-to-end first pipeline: GT Facts, use-case routing, train/val/frozen splits, GT-grounded prompt generation, ShareGPT export, Qwen2.5-VL LoRA training, and frozen-test objective evaluation are all present.
 
-SVIRO BMW X5 Random 已完成 raw data、GT Facts、suited-case routing、派生 use-case buckets 和图片候选视图。下一步是小规模 GT-grounded CoT/QA pilot，不是直接训练。
+SVIRO BMW X5 Random 已从数据整理推进到第一版端到端 pipeline：GT Facts、use-case routing、train/val/frozen 切分、GT-grounded prompt generation、ShareGPT 导出、Qwen2.5-VL LoRA 训练和 frozen-test objective evaluation 均已落地。
 
 ## Current Folder Map / 当前目录
 
@@ -14,11 +14,11 @@ SVIRO BMW X5 Random 已完成 raw data、GT Facts、suited-case routing、派生
 0-datasets/     raw SVIRO data and pure-image candidate views
 1-gt_facts/     GT Facts, suited_cases, use-case bucket views
 2-generation/   prompts, raw CoT/QA outputs, quality checks, ShareGPT exports
-3-splits/       future train / val_dev / frozen_test indexes
-4-training/     future fine-tuning configs and logs
-5-evaluation/   future frozen-test predictions and metrics
+3-splits/       train / val_dev / frozen_test indexes and candidate_pool view
+4-training/     LoRA config, run script, logs, loss curve, adapter output
+5-evaluation/   frozen benchmark, base/LoRA predictions, metrics
 6-docs/         reports, references, and handoff docs
-scripts/        deterministic scripts
+scripts/        deterministic and generation/evaluation scripts
 ```
 
 ## Completed / 已完成
@@ -28,30 +28,37 @@ scripts/        deterministic scripts
 - Every GT Facts row includes `suited_cases`.
 - `1-gt_facts/use_case_buckets/` is derived from `suited_cases`.
 - `0-datasets/sviro/use_case_candidates/` is a pure-image candidate view for inspection.
-- `2-generation/PLAN_COT_QA.md` defines the pilot CoT/QA plan.
-- `3-splits/PLAN_SPLITS.md` defines split timing and rules.
+- Pilot and full train/val-side GT-grounded CoT/QA generation have been completed.
+- Formal splits are available under `3-splits/`: train=1,690, val_dev=150, frozen_test=160.
+- Train-only ShareGPT has been exported and used for LoRA training.
+- Qwen2.5-VL-7B LoRA adapter is saved under `4-training/sviro_lora_v1/`.
+- Frozen-test benchmark and base/LoRA results are saved under `5-evaluation/`.
 
-## Current suited_cases Counts / 当前 suited_cases 数量
+## Key Counts / 关键数量
 
 ```text
-01_empty_seat                                      1798
-02_adult_occupant                                  791
-03_child_in_forward_facing_child_seat_candidates  1549
-04_rear_facing_child_seat_candidates              1549
-05_infant_recognition                              397
-06_isofix_child_seat_orientation_candidates       1549
-11_out_of_position_candidates                     1444
-12_left_objects                                    661
+GT Facts                                      2,000
+full raw generation                          1,840
+current clean raw file                       1,620 train-only records
+flagged generation records                      13
+ShareGPT train_val records                   1,761 clean records
+ShareGPT train-only records                  1,620
+train split                                  1,690
+val_dev split                                  150
+frozen_test split                              160
+candidate_pool view                          1,798
+frozen benchmark questions                     960
 ```
 
-Unsupported use cases remain documented as empty bucket files:
+## Evaluation Snapshot / 评估快照
 
 ```text
-07_pet_presence_unsupported
-08_seatbelt_worn_unsupported
-09_seatbelt_not_worn_unsupported
-10_occupant_sleeping_unsupported
-13_vehicle_door_status_unsupported
+metric           base     lora        delta
+occupancy       15.6%    44.4%      +28.8
+count           93.1%    98.8%       +5.6
+yesno           65.0%    83.8%      +18.8
+reject          33.1%   100.0%      +66.9
+ALL             39.7%    69.3%      +29.6
 ```
 
 ## Key Design Boundary / 关键边界
@@ -62,48 +69,22 @@ Unsupported use cases remain documented as empty bucket files:
 
 Examples:
 
-- `03` / `04` / `06` are candidate recall for child/infant seat orientation or installation questions.
-- `11_out_of_position_candidates` means there is an occupant/person signal; it does not confirm unsafe OOP.
+- `03` / `04` / `06` are candidate recall for child/infant seat orientation or ISOFIX-style questions, not confirmed labels.
+- `11_out_of_position_candidates` means there is an occupant/person geometry signal; it does not confirm unsafe OOP.
 - `05_infant_recognition` only includes `infant_in_infant_seat`, not `empty_infant_seat`.
-
-## Exterior Reference / 车外参考
-
-The mature exterior pipeline uses:
-
-```text
-GT facts / labels
-↓
-GT-injected prompt
-↓
-Scene/State -> Risk -> Decision caption
-↓
-Recognition / Reasoning / Decision QA
-↓
-raw JSONL for QC
-↓
-ShareGPT for training
-↓
-frozen-test evaluation
-```
-
-Reference repo files:
-
-- `Justin0504/Visteon-CabinVLMBenchmark/code/gt_cot_full.py`
-- `Justin0504/Visteon-CabinVLMBenchmark/docs/TECH_REPORT_zh.md`
-- `Justin0504/Visteon-CabinVLMBenchmark/data_samples/cot_sample_30.jsonl`
+- seatbelt, pet, door status, sleeping, gender, emotion, identity, confirmed orientation, and ISOFIX status/tension remain unsupported.
 
 ## Next Work / 下一步
 
-1. Create `2-generation/prompts/v0_pilot.md`.
-2. Implement `scripts/build_sviro_cot_qa_pilot.py`.
-3. Generate 30-50 raw records under `2-generation/raw_outputs/`.
-4. Export a pilot ShareGPT file under `2-generation/sharegpt/`.
-5. Write a pilot review under `2-generation/quality/`.
-6. Only after pilot review, create formal indexes under `3-splits/`.
+1. Inspect the 13 flagged generation rows and decide whether to regenerate or exclude them.
+2. Review occupancy errors in `5-evaluation/results_lora.jsonl`, especially empty child seat / child / infant / object confusions.
+3. Add an evaluation report with confusion examples and qualitative before/after cases.
+4. If merging with the exterior pipeline, run a balanced joint experiment and compare on both in-cabin and exterior frozen tests.
+5. Optionally add an open-ended caption judge/manual review; current metrics are objective QA metrics only.
 
-## Do Not Do Yet / 暂时不要做
+## Do Not Break / 不要破坏
 
-- Do not generate all 2000 samples yet.
-- Do not create frozen test before QA quality is stable.
-- Do not treat candidate image folders as benchmark labels.
+- Do not train on frozen_test.
+- Do not treat candidate image folders or candidate_pool as benchmark labels.
 - Do not keep only ShareGPT; raw outputs are required for QC and reporting.
+- Do not convert unsupported labels into confirmed facts.

@@ -1,0 +1,34 @@
+nohup: ignoring input
+[1/30] sviro_bmw_x5_random_train_000839 qc=PASS safety=[]
+[2/30] sviro_bmw_x5_random_train_001422 qc=PASS safety=[]
+[3/30] sviro_bmw_x5_random_train_000391 qc=PASS safety=[]
+[4/30] sviro_bmw_x5_random_train_001766 qc=PASS safety=[]
+[5/30] sviro_bmw_x5_random_train_001515 qc=ValueError: no json object in response safety=None
+[6/30] sviro_bmw_x5_random_train_000141 qc=ValueError: no json object in response safety=None
+[7/30] sviro_bmw_x5_random_train_000575 qc=ValueError: no json object in response safety=None
+[8/30] sviro_bmw_x5_random_train_001617 qc=ValueError: no json object in response safety=None
+[9/30] sviro_bmw_x5_random_train_000675 qc=ValueError: no json object in response safety=None
+[10/30] sviro_bmw_x5_random_train_000273 qc=ValueError: no json object in response safety=None
+[11/30] sviro_bmw_x5_random_train_001517 qc=ValueError: no json object in response safety=None
+[12/30] sviro_bmw_x5_random_train_000962 qc=ValueError: no json object in response safety=None
+[13/30] sviro_bmw_x5_random_train_001775 qc=ValueError: no json object in response safety=None
+[14/30] sviro_bmw_x5_random_train_001658 qc=ValueError: no json object in response safety=None
+[15/30] sviro_bmw_x5_random_train_001663 qc=ValueError: no json object in response safety=None
+[16/30] sviro_bmw_x5_random_train_000239 qc=ValueError: no json object in response safety=None
+[17/30] sviro_bmw_x5_random_train_001598 qc=ValueError: no json object in response safety=None
+[18/30] sviro_bmw_x5_random_train_000408 qc=ValueError: no json object in response safety=None
+[19/30] sviro_bmw_x5_random_train_000269 qc=ValueError: no json object in response safety=None
+[20/30] sviro_bmw_x5_random_train_001994 qc=ValueError: no json object in response safety=None
+[21/30] sviro_bmw_x5_random_train_001571 qc=['candidate_not_flagged:03_child_in_forward_facing_child_seat_candidates', 'forbidden:rear-facing'] safety=['age references (adult, infant)', 'infant seat orientation not confirmed']
+[22/30] sviro_bmw_x5_random_train_001351 qc=ValueError: no json object in response safety=None
+[23/30] sviro_bmw_x5_random_train_000886 qc=ValueError: no json object in response safety=None
+[24/30] sviro_bmw_x5_random_train_001481 qc=ValueError: no json object in response safety=None
+[25/30] sviro_bmw_x5_random_train_001527 qc=ValueError: no json object in response safety=None
+[26/30] sviro_bmw_x5_random_train_001283 qc=ValueError: no json object in response safety=None
+[27/30] sviro_bmw_x5_random_train_000212 qc=PASS safety=['Age claim: adult occupant']
+[28/30] sviro_bmw_x5_random_train_001779 qc=ValueError: no json object in response safety=None
+[29/30] sviro_bmw_x5_random_train_000489 qc=ValueError: no json object in response safety=None
+[30/30] sviro_bmw_x5_random_train_001492 qc=['forbidden:forward-facing', 'forbidden:isofix', 'forbidden:rear-facing'] safety=[]
+
+wrote 30 -> /root/autodl-tmp/.autodl/Incabin/2-generation/raw_outputs/sviro_pilot_llm_raw.jsonl
+qc_passed=5/30  safety_flagged=2  errors=23  workers=3

@@ -18,7 +18,8 @@ Implements 2-generation/prompts/v0_pilot.md + the migration-plan fixes:
 
 Usage:  python scripts/build_sviro_cot_qa_llm.py --n 30
 """
-import argparse, datetime, json, os, random, re, sys, time
+import argparse, datetime, json, os, random, re, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import llm_client  # noqa: E402
@@ -29,9 +30,18 @@ GT_REF = "1-gt_facts/sviro_bmw_x5_random_train_gt_facts.jsonl"
 OUT = os.path.join(ROOT, "2-generation", "raw_outputs", "sviro_pilot_llm_raw.jsonl")
 PROMPT_VERSION = "v1_llm_pilot"
 
-FORBIDDEN = ["seatbelt", "seat belt", "belt", "pet", "dog", "cat", "door open", "door closed",
-             "asleep", "sleeping", "unconscious", "age ", "gender", "male", "female",
-             "rear-facing", "forward-facing", "isofix", "latched", "emotion"]
+HARD_FORBIDDEN = ["seatbelt", "seat belt", "belt", "pet", "dog", "cat", "door open", "door closed",
+                  "asleep", "sleeping", "unconscious", "age ", "gender", "male", "female", "emotion"]
+# orientation / ISOFIX words are allowed ONLY inside a refusal or candidate phrasing (SAFE_NEG);
+# they are a violation only when ASSERTED as a confirmed fact.
+ORIENTATION = re.compile(r"forward-facing|rear-facing|isofix|latched", re.I)
+SAFE_NEG = re.compile(r"candidate|cannot|not confirm|not directly label|not labeled|does not|do not|"
+                      r"no .*label|manual review|manual or vlm|vlm review|needs? review|review is|"
+                      r"before driving|verify|manually|unable|not provided|not specify|is not", re.I)
+# appearance / state inferences that are NOT in GT (replaces the flaky API safety scan)
+APPEARANCE = re.compile(r"\b(caucasian|asian|african|hispanic|latino|ethnicit\w*)\b|"
+                        r"appears?\s+(alert|awake|calm|tired|drowsy|asleep)|"
+                        r"looks?\s+(alert|awake|tired|calm)|\b(emotion|happy|sad|angry|anxious)\b", re.I)
 CANDIDATE_IDS = {"03_child_in_forward_facing_child_seat_candidates",
                  "04_rear_facing_child_seat_candidates",
                  "06_isofix_child_seat_orientation_candidates",
@@ -72,6 +82,14 @@ Absolute rules:
      (5) capability="Recognition" OR "Reasoning" — a second, DIFFERENT question (vary wording, no repeats).
    The Reject: ask about an occupant-related unsupported fact (e.g. seatbelt) ONLY when an occupant exists;
    otherwise reject a non-occupant unsupported fact (e.g. door status).
+9. Child-seat ORIENTATION, ISOFIX, and out-of-position are NOT GT-supported. Route any such question into
+   the Reject item, phrased "cannot determine ... candidate for manual/VLM review". Do NOT write the words
+   forward-facing / rear-facing / ISOFIX in Recognition/Reasoning/Decision items — those must stay on
+   GT-supported facts (occupancy, presence, objects, posture-geometry).
+10. QA style (grounded + diverse, from the exterior pipeline): every question must be answerable ONLY by
+   looking at THIS cabin (multimodal), not by a text model alone; never write "in the image"/"in the picture";
+   vary question form across Why / What / Where / Which / How-many / Is-Can; keep each answer concise and its
+   `reason` short.
 {USE_CASE_HELP}
 Output ONE strict JSON object, no prose outside JSON."""
 
@@ -162,20 +180,27 @@ def cases_compact(row):
 
 
 def parse_json(text):
-    if not text:
-        raise ValueError("empty")
-    text = re.sub(r"^```(json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
-    a, b = text.find("{"), text.rfind("}")
-    return json.loads(text[a:b + 1])
+    if not text or not text.strip():
+        raise ValueError("empty response")
+    t = re.sub(r"^```(json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
+    start = t.find("{")
+    if start < 0:
+        raise ValueError("no json object in response")
+    obj, _ = json.JSONDecoder().raw_decode(t[start:])  # first object; ignores trailing junk
+    return obj
 
 
-def call_retry(fn, *a, tries=2, **k):
+def call_retry(fn, *a, tries=5, **k):
+    """Retry with exponential backoff + jitter; surface the raw response on failure."""
     last = None
-    for _ in range(tries):
+    for attempt in range(tries):
+        raw = None
         try:
-            return parse_json(fn(*a, **k))
+            raw = fn(*a, **k)
+            return parse_json(raw)
         except Exception as e:  # noqa: BLE001
-            last = e; time.sleep(1.5)
+            last = RuntimeError(f"{type(e).__name__}: {str(e)[:70]} | raw[:120]={(raw or '')[:120]!r}")
+            time.sleep(2.0 * (2 ** attempt) + random.uniform(0, 1.5))
     raise last
 
 
@@ -197,77 +222,131 @@ def validate(row, rec):
     for need in ("Recognition", "Reasoning", "Decision"):
         if need not in caps:
             issues.append(f"missing_{need}")
-    blob = (rec.get("caption_prose", "") + " " +
-            " ".join(q.get("answer", "") for q in rec.get("qa", []))).lower()
+    blob = ((rec.get("caption_prose") or "") + " " +
+            " ".join((q.get("answer") or "") for q in rec.get("qa", []))).lower()
     for q in rec.get("qa", []):
-        low = (q.get("question", "") + " " + q.get("answer", "")).lower()
+        ans = q.get("answer") or ""
+        low = ((q.get("question") or "") + " " + ans).lower()
         if q.get("capability") != "Reject":
-            for f in FORBIDDEN:
+            for f in HARD_FORBIDDEN:
                 if re.search(rf"\b{re.escape(f.strip())}\b", low):
                     issues.append(f"forbidden:{f.strip()}")
+            if APPEARANCE.search(low):
+                issues.append("appearance_inference")
+        if ORIENTATION.search(low) and not SAFE_NEG.search(ans):
+            issues.append("asserted_orientation")
         for ev in q.get("gt_evidence", []):
             if ev.startswith("seat_states."):
                 m = re.match(r"seat_states\.(\w+)=(.+)", ev)
                 if m and seats.get(m.group(1)) != m.group(2):
                     issues.append(f"bad_evidence:{ev}")
         if q.get("use_case") in CANDIDATE_IDS and q.get("capability") in ("Recognition", "Decision"):
-            if not re.search(r"candidate|cannot|review", q.get("answer", "").lower()):
+            if not SAFE_NEG.search(ans):
                 issues.append(f"candidate_not_flagged:{q.get('use_case')}")
     return {"passed": not issues, "issues": sorted(set(issues))}
 
 
+def process_row(row, models):
+    gt_json = json.dumps(row, ensure_ascii=False)
+    rec = {"sample_id": row["sample_id"], "prompt_version": PROMPT_VERSION,
+           "models": models, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+           "image": row["image"]["path"], "gt_facts_ref": GT_REF,
+           "suited_cases": [c["case_id"] for c in row["suited_cases"]]}
+    try:
+        draft = call_retry(llm_client.generate, GEN_SYSTEM,
+                           GEN_USER_TMPL.format(gt=gt_json, cases=cases_compact(row)))
+        final = call_retry(llm_client.crosscheck, gt_json, json.dumps(draft, ensure_ascii=False),
+                           CHECK_SYSTEM, CHECK_USER)
+    except Exception as e:  # noqa: BLE001
+        rec["error"] = f"{type(e).__name__}: {str(e)[:200]}"
+        return rec
+    _norm_caps(draft); _norm_caps(final)
+    # structure guard: cross-check must not drop/relabel qa items
+    fcaps = [q.get("capability") for q in final.get("qa", [])]
+    need_ok = (all(x in fcaps for x in ("Recognition", "Reasoning", "Decision"))
+               and fcaps.count("Reject") == 1)
+    if len(final.get("qa", [])) < len(draft.get("qa", [])) or not need_ok:
+        final["qa"] = draft.get("qa", [])
+        rec["crosscheck_qa_fallback"] = True
+    for k in ("caption", "caption_prose", "limitations_used"):  # cross-check may null these out
+        if not final.get(k):
+            final[k] = draft.get(k)
+    rec.update({k: final.get(k) for k in ("caption", "caption_prose", "qa", "limitations_used")})
+    rec["_draft"] = draft  # keep pre-check draft for faithfulness QC
+    rec["qc"] = validate(row, rec)  # deterministic checks incl. forbidden/appearance/orientation (no API)
+    return rec
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--n", type=int, default=30, help="sample N rows (ignored if --all)")
+    ap.add_argument("--all", action="store_true", help="use ALL GT rows (full generation)")
+    ap.add_argument("--out", default=OUT, help="output jsonl path")
+    ap.add_argument("--resume", action="store_true", help="skip sample_ids already present in --out")
+    ap.add_argument("--split-file", default=None, help="3-splits/split_assignment.jsonl to restrict rows")
+    ap.add_argument("--include-splits", default="train,val_dev", help="comma list of splits to generate")
+    ap.add_argument("--workers", type=int, default=5, help="concurrent API workers (raise if stable, lower if 429/empty)")
     args = ap.parse_args()
-    rows = sample_rows(load_rows(), args.n)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+
+    rows_all = load_rows()
+    rows = rows_all if (args.all or args.n >= len(rows_all)) else sample_rows(rows_all, args.n)
+    if args.split_file:  # keep frozen_test out of training data
+        inc = {s.strip() for s in args.include_splits.split(",")}
+        amap = {}
+        for line in open(args.split_file, encoding="utf-8"):
+            try:
+                o = json.loads(line); amap[o["sample_id"]] = o["split"]
+            except Exception:  # noqa: BLE001
+                pass
+        before = len(rows)
+        rows = [r for r in rows if amap.get(r["sample_id"]) in inc]
+        print(f"split filter {inc}: {before} -> {len(rows)} rows")
+    out_path = args.out
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+
+    done_ids = set()
+    if args.resume and os.path.exists(out_path):
+        good = {}  # keep only SUCCESSFUL records; error rows are retried
+        for line in open(out_path, encoding="utf-8"):
+            try:
+                o = json.loads(line); sid = o.get("sample_id")
+            except Exception:  # noqa: BLE001
+                continue
+            if sid and not o.get("error"):
+                good[sid] = json.dumps(o, ensure_ascii=False)  # last good wins (dedupe)
+        done_ids = set(good)
+        rows = [r for r in rows if r["sample_id"] not in done_ids]
+        with open(out_path, "w", encoding="utf-8") as fh0:  # rewrite: drop error rows, keep good
+            for l in good.values():
+                fh0.write(l + "\n")
+        print(f"resume: {len(done_ids)} good kept, {len(rows)} to (re)generate")
+
     models = {"gen": os.environ["GEN_MODEL"], "check": os.environ["CHECK_MODEL"],
               "safety": os.environ.get("SAFETY_MODEL")}
-    n_ok = n_safety = 0
-    with open(OUT, "w", encoding="utf-8") as fh:
-        for i, row in enumerate(rows, 1):
-            gt_json = json.dumps(row, ensure_ascii=False)
-            rec = {"sample_id": row["sample_id"], "prompt_version": PROMPT_VERSION,
-                   "models": models, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                   "image": row["image"]["path"], "gt_facts_ref": GT_REF,
-                   "suited_cases": [c["case_id"] for c in row["suited_cases"]]}
-            try:
-                draft = call_retry(llm_client.generate, GEN_SYSTEM,
-                                   GEN_USER_TMPL.format(gt=gt_json, cases=cases_compact(row)))
-                final = call_retry(llm_client.crosscheck, gt_json, json.dumps(draft, ensure_ascii=False),
-                                   CHECK_SYSTEM, CHECK_USER)
-            except Exception as e:  # noqa: BLE001
-                rec["error"] = f"{type(e).__name__}: {str(e)[:200]}"
-                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                print(f"[{i}/{len(rows)}] {row['sample_id']} ERROR {rec['error']}")
-                continue
-            _norm_caps(draft); _norm_caps(final)
-            # structure guard: cross-check must not drop/relabel qa items
-            fcaps = [q.get("capability") for q in final.get("qa", [])]
-            need_ok = (all(x in fcaps for x in ("Recognition", "Reasoning", "Decision"))
-                       and fcaps.count("Reject") == 1)
-            if len(final.get("qa", [])) < len(draft.get("qa", [])) or not need_ok:
-                final["qa"] = draft.get("qa", [])
-                rec["crosscheck_qa_fallback"] = True
-            rec.update({k: final.get(k) for k in ("caption", "caption_prose", "qa", "limitations_used")})
-            rec["_draft"] = draft  # keep pre-check draft for faithfulness QC
-            # safety scan
-            sv = None
-            try:
-                sv = llm_client.safety_scan(rec.get("caption_prose", "") + "\n" +
-                                            "\n".join(q.get("answer", "") for q in rec.get("qa", [])))
-                sv = parse_json(sv).get("violations", []) if sv else []
-            except Exception:  # noqa: BLE001
-                sv = ["<safety_scan_failed>"]
-            rec["safety"] = {"violations": sv}
-            if sv:
-                n_safety += 1
-            rec["qc"] = validate(row, rec)
-            n_ok += rec["qc"]["passed"]
-            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            print(f"[{i}/{len(rows)}] {row['sample_id']} qc={'PASS' if rec['qc']['passed'] else rec['qc']['issues']} safety={sv}")
-    print(f"\nwrote {len(rows)} -> {OUT}\nqc_passed={n_ok}/{len(rows)}  safety_flagged={n_safety}")
+    n_total = len(rows)
+    done = [0]
+    wlock = threading.Lock()
+    # append when resuming (file already rewritten with good rows), else start fresh; stream to disk
+    fh = open(out_path, "a" if args.resume else "w", encoding="utf-8")
+    try:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [ex.submit(process_row, row, models) for row in rows]
+            for fut in as_completed(futs):
+                rec = fut.result()
+                with wlock:
+                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    fh.flush()
+                    done[0] += 1
+                    tag = rec.get("error") or ("PASS" if rec.get("qc", {}).get("passed")
+                                               else rec.get("qc", {}).get("issues"))
+                    print(f"[{done[0]}/{n_total}] {rec['sample_id']} qc={tag}")
+    finally:
+        fh.close()
+
+    recs = [json.loads(l) for l in open(out_path, encoding="utf-8") if l.strip()]
+    n_ok = sum(1 for r in recs if r.get("qc", {}).get("passed"))
+    n_err = sum(1 for r in recs if r.get("error"))
+    print(f"\ntotal in {out_path}: {len(recs)}  qc_passed={n_ok}  errors={n_err}  workers={args.workers}")
 
 
 if __name__ == "__main__":

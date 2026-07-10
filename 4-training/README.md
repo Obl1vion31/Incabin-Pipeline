@@ -1,12 +1,21 @@
-# Training / 训练
+# 4-training
 
-This folder stores fine-tuning configs, logs, and run summaries.
+This folder stores LoRA training configuration, launch scripts, logs, and adapter outputs.
 
-本目录存放微调配置、训练日志和实验记录。
+```text
+run_lora.sh
+sviro_lora_qwen2vl.yaml
+train.log
+sviro_lora_v1/
+```
 
-## Rules / 规则
+# 4-training / 训练阶段
 
-- Record model base, LoRA settings, epoch count, batch size, and data version.
-- Save training loss curves or logs.
-- Keep one run summary per experiment.
-- Link every run to an exact ShareGPT data file.
+本目录保存 LoRA 训练配置、启动脚本、日志和 adapter 输出。
+
+```text
+run_lora.sh
+sviro_lora_qwen2vl.yaml
+train.log
+sviro_lora_v1/
+```

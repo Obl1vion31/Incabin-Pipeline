@@ -1,0 +1,1652 @@
+[
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear cabin is completely empty. All three seats are unoccupied, and there are no objects present. There is no risk from the rear area, and no action is needed."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "Zero."
+   },
+   {
+    "from": "human",
+    "value": "Why is there no risk from the rear cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because all rear seats are empty and no objects are present."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed."
+   },
+   {
+    "from": "human",
+    "value": "Are any seatbelts fastened in the rear?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "None."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1422_GT_0_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear cabin of the BMW X5 shows all three seats empty. There are no occupants or objects detected. The situation is safe with no risk."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "Zero."
+   },
+   {
+    "from": "human",
+    "value": "Why is there no risk from occupants in this cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because no occupants are present."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding rear-seat occupants?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed."
+   },
+   {
+    "from": "human",
+    "value": "Are any seatbelts worn in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "No objects are present."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_839_GT_0_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat row is completely empty. There are no occupants or objects present. No risk is identified, and no action is needed."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "None."
+   },
+   {
+    "from": "human",
+    "value": "Why is there no risk from occupants in this cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because all rear seats are empty and no objects are present."
+   },
+   {
+    "from": "human",
+    "value": "What decision should be made regarding driving?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed; the cabin is safe for driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the seatbelt worn by any occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "Are there any objects left on the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "No, there are no objects."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_391_GT_0_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seats are all empty. There is no occupant-related risk, so no action is needed and no attention is required."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "Zero."
+   },
+   {
+    "from": "human",
+    "value": "Why is there no occupant-related risk in this cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because all rear seats are empty and no objects are present."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding occupant safety?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed."
+   },
+   {
+    "from": "human",
+    "value": "Is the seatbelt worn by the rear left occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT facts."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "No objects are present."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1766_GT_0_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The scene shows one adult occupant in the left rear seat, with the middle and right seats empty. The occupant's lower extremities are outside the image, which may indicate an unusual posture, but this is a geometric observation and not a confirmed risk. No immediate action is needed; continue monitoring and observe occupant posture for any changes."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the occupant's lower body geometry incomplete?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because multiple foot and ball keypoints are outside the image."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken based on the occupant's posture?"
+   },
+   {
+    "from": "gpt",
+    "value": "No immediate action; continue monitoring as the posture is a candidate for manual review."
+   },
+   {
+    "from": "human",
+    "value": "Is the occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "Which seats are empty?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle and right seats are empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1515_GT_3_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat, the middle seat is occupied by an adult, while the left and right seats are empty. The occupant's lower legs and feet are outside the camera view, which suggests incomplete lower-body geometry and is flagged as a candidate for out-of-position review. The recommended action is to keep monitoring and to perform a manual or VLM review to assess the occupant's position."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person in the middle seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the middle occupant flagged as a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the lower extremities are outside the image, as indicated by the pose flag 'lower_extremities_outside_image'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the middle occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and recommend manual or VLM review for out-of-position assessment."
+   },
+   {
+    "from": "human",
+    "value": "Is the middle occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear seats besides the occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "No other objects are reported by GT."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_141_GT_0_3_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat row, the left seat contains an empty child seat, the middle seat is empty, and the right seat is occupied by an adult. The adult's lower legs are partially outside the image frame, which is a geometry fact but not a confirmed unsafe posture. The empty child seat on the left is a candidate for child seat orientation review. The decision is to keep monitoring the adult occupant's posture and to flag the left child seat for manual/VLM review to determine orientation and ISOFIX status before any action."
+   },
+   {
+    "from": "human",
+    "value": "How many people and child seats are present in the rear seat row?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person (adult) on the right seat and one child seat on the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the adult occupant on the right considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the adult's lower extremities (feet and balls) are outside the image frame, as indicated by the pose flag 'lower_extremities_outside_image', but this is only a geometry fact and not a confirmed unsafe posture."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the child seat on the left?"
+   },
+   {
+    "from": "gpt",
+    "value": "The child seat is empty and its orientation is not confirmed by GT; therefore, a manual or VLM review is needed to determine if it is forward-facing, rear-facing, or properly installed with ISOFIX."
+   },
+   {
+    "from": "human",
+    "value": "Is the adult occupant on the right wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine from GT facts; seatbelt status is not provided by SVIRO."
+   },
+   {
+    "from": "human",
+    "value": "Where is the adult occupant's head located in the image?"
+   },
+   {
+    "from": "gpt",
+    "value": "The head keypoint is at (796, 167) with visibility 'visible_or_locatable'."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_575_GT_6_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat row, the left seat contains an empty infant seat, the middle seat is empty, and the right seat is occupied by an adult. The adult's lower extremities are partially outside the image, making their full posture unclear. No immediate risk is detected from the provided facts, but the infant seat orientation and the adult's lower body positioning are candidates for manual or VLM review."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One adult occupant on the right seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the adult on the right considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the adult's lower extremities (feet and balls) are outside the image, making their full posture incomplete."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat on the left?"
+   },
+   {
+    "from": "gpt",
+    "value": "No immediate action; manual or VLM review is recommended to determine its orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the adult occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine from GT facts; seatbelt status is not provided."
+   },
+   {
+    "from": "human",
+    "value": "Which seat in the rear row is empty?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle seat is empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1617_GT_5_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat has a child seat on the left that is empty, the middle seat is empty, and an adult occupant is seated on the right. The adult's lower extremities are outside the image, which is a geometric observation but not a risk diagnosis. The child seat orientation is not confirmed by ground truth and should be reviewed manually or by a VLM."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One adult occupant on the right seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the adult occupant considered an out-of-position candidate?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the pose flags show lower extremities outside the image, indicating incomplete lower body geometry."
+   },
+   {
+    "from": "human",
+    "value": "What decision should be taken regarding the child seat on the left?"
+   },
+   {
+    "from": "gpt",
+    "value": "Manual or VLM review is needed to determine its orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the adult occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear seat area?"
+   },
+   {
+    "from": "gpt",
+    "value": "A child seat on the left and a person on the right."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_675_GT_6_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat left is occupied by an infant in an infant seat, while the middle and right seats are empty. The infant's core body joints are mostly occluded, which limits the reliability of pose-based risk assessment. Therefore, the recommended decision is to keep monitoring and to conduct a manual review for orientation and out-of-position assessment."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One infant occupant in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the pose-based risk assessment limited for the infant occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the core joints (head, neck, spine_03, pelvis) are all occluded, making pose reasoning less reliable."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and conduct a manual review to assess orientation and out-of-position status."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "Which rear seats are empty?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle and right rear seats are empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_273_GT_1_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat, there is an adult on the left, an infant in an infant seat on the right, and the middle seat is empty. The left adult's lower legs and feet are outside the image, which may indicate an out-of-position situation, but this is only a candidate for review. The infant seat is occupied but its orientation (forward-facing or rear-facing) is not confirmed by the ground truth. Therefore, the safe decision is to keep monitoring and request manual or VLM review for these two points."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two people: one adult on the left and one infant in an infant seat on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left adult considered a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the left adult's lower extremities (feet and balls) are outside the image, as indicated by the pose flag 'lower_extremities_outside_image'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "No immediate action; keep monitoring and request manual or VLM review to confirm the infant seat orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant in the right seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; the ground truth does not provide seatbelt status for any occupant."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear seat besides people?"
+   },
+   {
+    "from": "gpt",
+    "value": "One infant seat is present on the right."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1517_GT_3_0_1.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat row has an everyday object on the left seat, an infant in an infant seat in the middle, and the right seat is empty. The infant's pose flags show a non-upright posture, which is a candidate for out-of-position status, but GT does not confirm any risk. The decision is to keep monitoring and to request manual or VLM review for the infant's posture and seat orientation."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One occupant: an infant in the middle seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the infant in the middle seat considered a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the infant's pose flags include head_below_spine_03, head_below_pelvis, and core_order_not_upright, which indicate a non-upright posture in image coordinates."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant in the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and request manual or VLM review to assess the infant's posture and seat orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the left rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_962_GT_4_1_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The left rear seat is occupied by an infant in an infant seat. The middle and right seats are empty. The infant's core joints are mostly occluded, so pose-based reasoning is limited. The infant seat orientation and ISOFIX status are not provided by the ground truth and require manual or VLM review. No immediate action is needed, but verification is recommended before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One infant occupant in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the infant's pose considered less reliable for risk assessment?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the core joints (head, neck, spine, pelvis) are all occluded, making pose reasoning unreliable."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat before driving?"
+   },
+   {
+    "from": "gpt",
+    "value": "Manual or VLM review is needed to confirm the infant seat orientation and secure installation."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by the ground truth."
+   },
+   {
+    "from": "human",
+    "value": "What objects are present in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "An infant seat and one person (infant) in the left seat."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1775_GT_1_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat row has an everyday object on the left seat, a child in a child seat in the middle, and the right seat is empty. The GT does not provide orientation or ISOFIX details for the child seat, so a manual or VLM review is recommended to ensure safety before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats according to GT?"
+   },
+   {
+    "from": "gpt",
+    "value": "One occupant (a child in a child seat) in the middle seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the child in the middle seat considered a risk candidate?"
+   },
+   {
+    "from": "gpt",
+    "value": "GT confirms a child in a child seat but does not provide orientation or ISOFIX status, making it a candidate for manual or VLM review."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken based on GT facts?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and perform a manual or VLM review to verify child seat orientation and ISOFIX status before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the middle seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the left rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object (e.g., bag, parcel, or similar)."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1658_GT_4_2_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The left seat is occupied by a child in a child seat, the middle seat has an everyday object, and the right seat has an empty child seat. No GT-supported risks are present, but child seat orientation and ISOFIX status are not confirmed, and no pose flags indicate out-of-position. The recommended decision is to keep monitoring and perform manual or VLM review for child seat orientation and potential out-of-position."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the cabin?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person, a child in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the child in the left seat considered a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the child is in a child seat and the GT does not directly label unsafe out-of-position status; pose flags are supporting geometry only, making this a candidate for manual/VLM review."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the child in the left seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and perform manual or VLM review to confirm child seat orientation and out-of-position status."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the left seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT and is a candidate for manual/VLM review."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object, but its specific type (e.g., phone, bag) is not distinguished by GT."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1663_GT_2_4_6.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat, the middle seat contains a child in a child seat, the left seat has an everyday object, and the right seat is empty. The child seat orientation and ISOFIX status are not provided by ground truth, so they are candidates for manual or VLM review. The child's posture geometry shows all joints visible with no risk flags, but a conservative decision is to keep monitoring and verify the child seat orientation and ISOFIX before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "One occupant (a child in a child seat) in the middle seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the child seat orientation considered a risk?"
+   },
+   {
+    "from": "gpt",
+    "value": "The child seat orientation is not labeled by ground truth; it is a candidate for manual review."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the child seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and verify the child seat orientation and ISOFIX before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the child wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by ground truth."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the left seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object (e.g., bag or parcel) is on the left seat."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_239_GT_4_2_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat contains an adult on the left, a child in a child seat on the right, and the middle seat is empty. The left adult's pose shows a non-upright core order and lower extremities outside the image, which is a candidate for manual review. The right child seat occupant has no flagged pose issues. The decision is to keep monitoring without immediate action."
+   },
+   {
+    "from": "human",
+    "value": "How many people are in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two people: one adult on the left and one child in a child seat on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left adult occupant considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the GT pose flags include 'core_order_not_upright' and 'lower_extremities_outside_image', indicating non-standard posture and incomplete lower body visibility."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken based on the current GT facts?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring; no immediate unsafe condition is confirmed by GT, but the left adult's posture is a candidate for manual/VLM review."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the right seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status for any occupant."
+   },
+   {
+    "from": "human",
+    "value": "What is the orientation of the child seat on the right?"
+   },
+   {
+    "from": "gpt",
+    "value": "The GT indicates the seat state is 'child_in_child_seat' but does not label forward-facing or rear-facing orientation; it is a candidate for manual/VLM review."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1598_GT_3_0_2.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat row, the left seat is occupied by an adult, the middle seat is empty, and the right seat holds an everyday object. The adult occupant's lower extremities are outside the image, indicating incomplete lower-body geometry, which is a candidate for out-of-position review. The recommended decision is to keep monitoring and verify occupant posture before driving, with attention on the left-seat occupant."
+   },
+   {
+    "from": "human",
+    "value": "How many persons and everyday objects are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person and one everyday object."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left-seat occupant considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the occupant's lower extremities (feet and balls) are outside the image, as indicated by the pose flag 'lower_extremities_outside_image'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the left-seat occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and verify occupant posture before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the left-seat occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the right seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_408_GT_3_0_4.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat of this vehicle has an everyday object on the left seat, the middle seat is empty, and the right seat contains an infant in an infant seat. No immediate risk is detected from the ground truth facts, but the infant seat orientation and ISOFIX status are not provided by GT and are candidates for manual or VLM review. The decision is to keep monitoring with no action needed."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats according to GT?"
+   },
+   {
+    "from": "gpt",
+    "value": "One infant in an infant seat on the right seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the infant seat on the right considered a candidate for manual review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because GT does not label forward-facing or rear-facing orientation, nor ISOFIX status."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat based on GT facts?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed; keep monitoring and flag for manual/VLM review of orientation and ISOFIX."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant in the right seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is present on the left rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_269_GT_4_0_1.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat shows a child in a child seat on the right, an everyday object on the left, and an empty middle seat. The child seat orientation is not confirmed by ground truth, so a manual or VLM review is recommended. The left object could be a potential projectile if not secured."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One occupant (a child in a child seat on the right)."
+   },
+   {
+    "from": "human",
+    "value": "Why is the child seat on the right considered a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because GT shows a child in a child seat on the right with a person present, but does not directly label unsafe posture; pose flags are only geometric support."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the child seat orientation?"
+   },
+   {
+    "from": "gpt",
+    "value": "Manual or VLM review is needed because GT does not confirm forward- or rear-facing orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the right seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is on the left rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object (type not specified by GT)."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1994_GT_4_0_2.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat shows three positions. On the left, a child seat is occupied by a person. In the middle, an everyday object is present. On the right, an infant seat is occupied by a person. The right occupant has most core joints occluded, so pose reasoning is less reliable. The orientation of the child seats is not provided by ground truth and remains a candidate for manual or VLM review. The decision is to keep monitoring and to verify before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two persons."
+   },
+   {
+    "from": "human",
+    "value": "Why is the right occupant's pose less reliable?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because all four core joints (head, neck_01, spine_03, pelvis) are occluded, as indicated by the pose flag 'core_joints_mostly_not_visible'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken given the child seat presence and occluded occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and verify before driving; manual or VLM review is needed for child seat orientation and occupant posture."
+   },
+   {
+    "from": "human",
+    "value": "Is the left occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What object is present in the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1351_GT_2_4_1.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat has an infant in an infant seat on the left, an adult on the right, and the middle seat is empty. The infant seat orientation is not confirmed by ground truth and is a candidate for manual or VLM review. The right adult's lower extremities are partly outside the image, but no immediate risk is identified."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are present in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two persons: an infant in the left infant seat and an adult on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the infant seat orientation considered a candidate for review?"
+   },
+   {
+    "from": "gpt",
+    "value": "The GT indicates infant_in_infant_seat but does not label forward- or rear-facing orientation, so it is a candidate for manual or VLM review."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and schedule manual or VLM review to confirm orientation before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the right adult occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "Which occupant has a pose flag indicating lower extremities outside the image?"
+   },
+   {
+    "from": "gpt",
+    "value": "The right adult (Mass0021) has pose_flag 'lower_extremities_outside_image'."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_886_GT_1_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat has a left adult occupant, an empty middle seat, and a right infant in an infant seat. The infant seat orientation is not confirmed by ground truth, and the left adult's lower extremities are outside the image, making it a candidate for out-of-position review. The recommended decision is to keep monitoring and verify the infant seat orientation and adult posture before driving, with attention on the right infant seat orientation and left adult lower body position."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two persons: one adult on the left and one infant on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left adult considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the left adult's lower extremities (feet and balls) are outside the image, as indicated by pose_flags."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Manual or VLM review is needed to confirm the infant seat orientation."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What is the position of the infant's head?"
+   },
+   {
+    "from": "gpt",
+    "value": "The infant's head is at image coordinates (662, 404) and is visible."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1571_GT_3_0_1.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The left seat contains an infant in an infant seat, the middle seat holds an everyday object, and the right seat has an empty child seat. The infant's core joints are mostly occluded, so pose-based risk assessment is unreliable. The infant seat orientation is not confirmed by GT, making it a candidate for manual review. The recommended decision is to keep monitoring the infant seat area and perform a manual review to confirm orientation and safe positioning before driving, with attention on the left seat infant occupant."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are present in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One infant occupant in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the infant's pose considered unreliable for risk assessment?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because all four core joints (head, neck_01, spine_03, pelvis) are occluded."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and perform a manual review to confirm orientation and safe positioning before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is present on the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An everyday object."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1481_GT_1_4_6.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat has an infant in an infant seat on the left, an empty middle seat, and an adult on the right. Two persons are detected. The infant seat orientation is not confirmed by ground truth, so it is a candidate for manual or VLM review. The adult on the right has lower extremities outside the image, which is also a candidate for out-of-position review. The recommended decision is to keep monitoring and to perform manual or VLM review for these candidates."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are in the rear seat and what are their seat positions?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two persons: an infant in an infant seat on the left and an adult on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the right adult considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the adult's lower extremities (foot and ball keypoints) are outside the image, as indicated by the pose flag 'lower_extremities_outside_image'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the infant seat on the left?"
+   },
+   {
+    "from": "gpt",
+    "value": "Manual or VLM review is needed to determine the orientation of the infant seat, as ground truth does not confirm forward or rear-facing."
+   },
+   {
+    "from": "human",
+    "value": "Is the infant in the left seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What is the occupancy status of the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle seat is empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1527_GT_1_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat has an adult on the left, an empty middle seat, and an empty infant seat on the right. The adult's lower legs and feet are not visible in the image, which is flagged as a candidate for out-of-position assessment. The infant seat orientation cannot be determined from the available ground truth and requires further review. No immediate action is needed, but monitoring and manual verification are advised."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One adult occupant on the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left adult occupant considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the pose_flags indicate lower extremities outside the image, meaning the lower body geometry is incomplete."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the left adult occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and consider manual or VLM review for the out-of-position candidate."
+   },
+   {
+    "from": "human",
+    "value": "Is the adult occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "What object is present on the right seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "An empty infant seat."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1283_GT_3_0_5.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The scene shows one adult occupant in the left rear seat, while the middle and right seats are empty. The occupant's lower extremities are outside the image, which is a candidate for out-of-position posture, so manual or VLM review is needed to confirm. The decision is to keep monitoring and verify before driving, with attention on the left rear occupant's posture."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are in the rear seats?"
+   },
+   {
+    "from": "gpt",
+    "value": "One person, in the left seat."
+   },
+   {
+    "from": "human",
+    "value": "Why is the left occupant considered a candidate for out-of-position?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the pose flags indicate lower extremities outside the image, which is supporting geometry for a candidate out-of-position case."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the left occupant?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and verify before driving; manual review is recommended for the out-of-position candidate."
+   },
+   {
+    "from": "human",
+    "value": "Is the left occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "Which seats are empty?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle and right seats are empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_212_GT_3_0_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat shows a left empty child seat, a middle child seat occupied by a child, and an empty right seat. The child in the middle has all keypoints visible, but the GT does not specify whether the seat is forward- or rear-facing, nor whether the child is properly restrained. Therefore, a manual or VLM review is recommended to assess orientation and safety before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many child seats are present in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two child seats are present."
+   },
+   {
+    "from": "human",
+    "value": "Why is the middle seat occupant considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because the middle seat contains a child in a child seat (seat_states.middle=child_in_child_seat) and a person is detected (object_counts.person=1) with all keypoints visible, but GT does not confirm safe posture or restraint."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken based on the GT facts?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and request manual or VLM review to verify child seat orientation and proper installation before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the middle seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; GT does not provide seatbelt status."
+   },
+   {
+    "from": "human",
+    "value": "Which seat is empty according to GT?"
+   },
+   {
+    "from": "gpt",
+    "value": "The right seat is empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1779_GT_6_2_0.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "In the rear seat, the left seat has a child in a child seat, the middle seat is empty, and the right seat has an adult. Two persons are detected. The right adult's lower extremities are outside the image, so their lower-body geometry is incomplete. The child seat orientation is not confirmed by ground truth and requires manual or VLM review. The recommended decision is to keep monitoring and verify the child seat orientation before driving."
+   },
+   {
+    "from": "human",
+    "value": "How many persons are in the rear seat and what are their positions?"
+   },
+   {
+    "from": "gpt",
+    "value": "Two persons: one child in a child seat on the left, and one adult on the right."
+   },
+   {
+    "from": "human",
+    "value": "Why is the right adult's lower body geometry considered incomplete?"
+   },
+   {
+    "from": "gpt",
+    "value": "Because multiple foot and ball keypoints are outside the image, as indicated by the pose flag 'lower_extremities_outside_image'."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the child seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "Keep monitoring and verify child seat orientation via manual or VLM review before driving."
+   },
+   {
+    "from": "human",
+    "value": "Is the child in the left seat wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT and would require manual or VLM review."
+   },
+   {
+    "from": "human",
+    "value": "Which seat in the rear row is empty?"
+   },
+   {
+    "from": "gpt",
+    "value": "The middle seat is empty."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_489_GT_2_0_3.png"
+  ]
+ },
+ {
+  "conversations": [
+   {
+    "from": "human",
+    "value": "<image>\nDescribe the rear-seat cabin state, safety-relevant risk, and decision."
+   },
+   {
+    "from": "gpt",
+    "value": "The rear seat shows an adult on the right, an empty infant seat on the left, and an everyday object in the middle. The adult's lower legs and feet are not visible in the image, but this is a geometric observation only. No GT-supported risk is present, so the recommended decision is to keep monitoring without action."
+   },
+   {
+    "from": "human",
+    "value": "How many occupants and objects are in the rear seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "One adult occupant (right seat), one empty infant seat (left seat), and one everyday object (middle seat)."
+   },
+   {
+    "from": "human",
+    "value": "Why is the adult occupant considered a candidate for out-of-position review?"
+   },
+   {
+    "from": "gpt",
+    "value": "The adult's lower extremities (foot_l, foot_r, ball_l, ball_r) are outside the image, making lower body geometry incomplete; this is a candidate for manual/VLM review, not a confirmed unsafe posture."
+   },
+   {
+    "from": "human",
+    "value": "What action should be taken regarding the empty infant seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "No action needed; the infant seat is empty and no occupant is present."
+   },
+   {
+    "from": "human",
+    "value": "Is the adult occupant wearing a seatbelt?"
+   },
+   {
+    "from": "gpt",
+    "value": "Cannot determine; seatbelt status is not provided by GT."
+   },
+   {
+    "from": "human",
+    "value": "What type of everyday object is in the middle seat?"
+   },
+   {
+    "from": "gpt",
+    "value": "The GT labels it as an everyday_object but does not distinguish specific subtypes like phone, bag, or parcel."
+   }
+  ],
+  "images": [
+   "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1492_GT_5_4_3.png"
+  ]
+ }
+]

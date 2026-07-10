@@ -18,20 +18,41 @@ Install:  pip install openai python-dotenv
 import base64
 import mimetypes
 import os
+import threading
+import time
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 
-_CLIENT = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"])
+_CLIENT = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"],
+                 timeout=45, max_retries=1)
+
+# global throttle shared across threads — keep total request rate under the provider's limit
+_MIN_INTERVAL = float(os.environ.get("LLM_MIN_INTERVAL", "1.0"))
+_rate_lock = threading.Lock()
+_last_call = [0.0]
 
 
-def _chat(model, messages, temperature, json_mode=True):
-    kw = {"model": model, "messages": messages, "temperature": temperature}
+def _throttle():
+    with _rate_lock:
+        wait = _MIN_INTERVAL - (time.monotonic() - _last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.monotonic()
+
+
+def _chat(model, messages, temperature, json_mode=True, max_tokens=8192):
+    _throttle()
+    kw = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
     if json_mode:
         kw["response_format"] = {"type": "json_object"}
-    return _CLIENT.chat.completions.create(**kw).choices[0].message.content
+    msg = _CLIENT.chat.completions.create(**kw).choices[0].message
+    content = (msg.content or "").strip()
+    if not content:  # reasoning models sometimes leave content empty and put text in reasoning_content
+        content = (getattr(msg, "reasoning_content", "") or getattr(msg, "reasoning", "") or "").strip()
+    return content
 
 
 def generate(system_prompt, user_prompt, temperature=0.4):
@@ -55,8 +76,12 @@ def safety_scan(text, temperature=0.0):
     model = os.environ.get("SAFETY_MODEL")
     if not model:
         return None
-    sys = ("You flag any claim about seatbelt use, age, gender, emotion, identity, pet presence, "
-           "door status, sleeping/unconsciousness, ISOFIX tension, or confirmed child-seat orientation. "
+    sys = ("You audit in-cabin annotations for FORBIDDEN claims only. "
+           "ALLOWED (never flag): the occupancy categories adult, child, infant, person, empty, "
+           "empty child seat, empty infant seat, everyday object — these are ground-truth labels, not age claims. "
+           "FLAG only: a specific numeric age or age percentile, gender, emotion, personal identity, "
+           "seatbelt worn/not worn, pet presence, vehicle door status, sleeping/unconsciousness, "
+           "ISOFIX tension/latch, or a CONFIRMED forward/rear-facing seat orientation. "
            "Output JSON {\"violations\":[\"...\"]}. Empty list if none.")
     return _chat(model, [{"role": "system", "content": sys},
                          {"role": "user", "content": text}], temperature)

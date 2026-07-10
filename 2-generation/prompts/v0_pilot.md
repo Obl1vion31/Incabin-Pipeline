@@ -1,237 +1,513 @@
-# v0_pilot — SVIRO In-Cabin CoT + QA Generation Prompt / SVIRO 车内 CoT + QA 生成提示词
+# v0_pilot - SVIRO In-Cabin CoT + QA Generation Prompt
 
-- `prompt_version`: `v0_pilot`
-- Date / 日期: 2026-07-03
-- Stage / 阶段: `2-generation`
-- Aligns with / 对齐: `2-generation/PLAN_COT_QA.md`, `1-gt_facts/GT_FACTS_SCHEMA.md`, `6-docs/exterior_reuse_for_incabin.md`, `AGENTS.md`
-- Scope / 范围: SVIRO `bmw_x5_random` `train`, 30–50 sample GT-grounded pilot. Not full generation, not training.
-  仅用于 SVIRO `bmw_x5_random` `train` 的 30–50 条 GT 接地 pilot；不做全量生成，不做训练。
+## 1. Purpose
 
-This file defines the exact system prompt, user prompt template, output contract, worked example, and per-use-case QA guidance that `scripts/build_sviro_cot_qa_pilot.py` will use to turn one GT Facts row into one raw QC record.
+This file defines the pilot prompt used to turn one SVIRO GT Facts row into one raw quality-control record. It specifies the input fields, grounding rules, system prompt, user prompt template, output schema, QA patterns, worked example, and quality checks.
 
-本文件定义 `scripts/build_sviro_cot_qa_pilot.py` 把一条 GT Facts 转成一条 raw QC record 时使用的 system prompt、user prompt 模板、输出契约、示例和分用例 QA 指引。
+The original pilot scope is 30-50 SVIRO `bmw_x5_random` train samples. The later full-generation script follows the same design but records `prompt_version=v1_llm_pilot`.
 
----
+## 2. Inputs
 
-## 1. Design Contract / 设计契约
-
-1. **GT is the only source of fact.** Occupancy, counts, classes, positions, bbox, keypoints, pose flags, and `suited_cases` come from the injected GT Facts only. The model may describe visible context (cabin layout, occlusion, lighting) but must never override, add, or remove occupants, seats, or objects.
-   **GT 是唯一事实来源。** 占用、计数、类别、位置、bbox、关键点、pose flags、`suited_cases` 全部来自注入的 GT Facts。模型可以补充可见上下文（座舱布局、遮挡、光照），但不能覆盖、增加或删除乘员、座椅、物品。
-
-2. **Unknown stays unknown.** If GT does not provide a fact, the answer is `not provided by GT` / `cannot determine from the provided image and annotations`. Do not infer it as fact.
-   **未知即未知。** GT 没有的事实，回答 `not provided by GT` / `cannot determine…`，不得当作事实推断。
-
-3. **Never invent unsupported labels.** The following are NOT in current SVIRO GT and must never appear as claims: seatbelt worn/not worn, pet presence, vehicle door status, sleeping/unconsciousness, ISOFIX tension/latch/flush installation, confirmed forward/rear-facing seat orientation, age percentile, gender, emotion, named identity.
-   **禁止生成不支持标签。** 以下不在当前 SVIRO GT 中，绝不能作为结论出现：系没系安全带、宠物、车门状态、睡着/昏迷、ISOFIX 张紧/卡扣/贴合安装、确认的前向/后向朝向、年龄百分位、性别、情绪、身份姓名。
-
-4. **Candidate ≠ label.** For `support_level: candidate` cases (`03`, `04`, `06`, `11`), phrase every statement as a candidate needing review: "this image is a *candidate* for …, which requires manual/VLM review", never a final label.
-   **候选 ≠ 标签。** 对 `candidate` 用例（`03/04/06/11`），一律表述为待复核候选，不得写成最终标签。
-
-5. **Pose flags are geometry, not diagnosis.** `head_below_spine_03`, `head_below_pelvis`, `core_order_not_upright`, `lower_extremities_outside_image`, `core_joints_mostly_not_visible` are image-coordinate geometry facts. Do not translate them into sleeping, falling, unconsciousness, or danger. They may only *support* an out-of-position *candidate* statement.
-   **pose flags 是几何，不是诊断。** 这些标记是图像坐标几何事实，不能翻译成睡着、摔倒、昏迷、危险；只能*支撑*一个 out-of-position *候选*表述。
-
-6. **Every QA is traceable.** Each QA carries `capability`, `use_case`, and `gt_evidence` (dotted references into the GT Facts row, e.g. `seat_states.right=adult`).
-   **每条 QA 可追溯。** 每条 QA 带 `capability`、`use_case`、`gt_evidence`（指向 GT Facts 的点号引用）。
-
-7. **Raw first, ShareGPT later.** This prompt produces the raw QC record only. ShareGPT export happens downstream and keeps only `conversations` + `images`.
-   **先 raw 再 ShareGPT。** 本 prompt 只产出 raw QC record；ShareGPT 在下游导出，只保留 `conversations` + `images`。
-
----
-
-## 2. Use-Case Support Map / 用例支持表
-
-| case_id | name | support_level | may assert | must reject |
-|---|---|---|---|---|
-| 01_empty_seat | Empty Seat | gt_supported | a named rear seat is `empty` | which physical seat is safe/certified |
-| 02_adult_occupant | Adult Occupant | gt_supported | a rear seat holds an `adult` | stature percentile, age, gender |
-| 05_infant_recognition | Infant Recognition | gt_supported | `infant_in_infant_seat` present | empty infant seat = infant; health/sleep |
-| 12_left_objects | Left Objects | gt_supported | `everyday_object` on seat / in bbox | what the object is beyond "everyday object" |
-| 03_child_ff_child_seat | Child in Forward-Facing Child Seat (candidate) | candidate | *candidate* for child-seat question | confirmed forward-facing orientation |
-| 04_rear_facing_child_seat | Rear-Facing Child Seat (candidate) | candidate | *candidate* for orientation review | confirmed rear-facing orientation |
-| 06_isofix_orientation | ISOFIX / Orientation (candidate) | candidate | *candidate* for ISOFIX/orientation review | ISOFIX latched / tension / flush install |
-| 11_out_of_position | Out of Position (candidate) | candidate | occupant present; *OOP candidate* if pose flags | confirmed unsafe OOP diagnosis |
-| 07 pet · 08 belt worn · 09 belt not worn · 10 sleeping · 13 door | unsupported | — | never generate | any claim at all |
-
-Only use cases present in the row's `suited_cases` may be asked. Unsupported cases are never introduced, even as a reject question, unless explicitly used as a negative/refusal demonstration (see §6).
-
-只有出现在该行 `suited_cases` 中的用例才能提问。unsupported 用例不主动引入，除非作为拒答演示（见 §6）。
-
----
-
-## 3. System Prompt (English, sent verbatim) / 系统提示词
+Each prompt is built from one GT Facts row:
 
 ```text
-You are an in-cabin (vehicle rear-seat) scene annotator producing GROUNDED training data.
-You will receive GT FACTS extracted from the SVIRO dataset for ONE image. The GT FACTS are the
-only authoritative source of truth.
+image.path
+image.width / image.height
+seat_states.left / middle / right
+object_counts
+objects with bbox coordinates
+persons_summary
+keypoints and visibility labels
+pose_flags
+suited_cases and limitations
+```
+
+The GT Facts row is the only authoritative source of factual labels. The model may describe general visible context, but it must not override or extend GT labels.
+
+## 3. Design Rules
+
+1. GT is the only source of facts for occupancy, counts, classes, positions, bbox, keypoints, pose flags, and `suited_cases`.
+2. Unknown facts stay unknown. If GT does not provide a fact, answer with `not provided by GT` or `cannot determine from the provided image and annotations`.
+3. Unsupported labels must never be asserted: seatbelt worn/not worn, pets, door status, sleeping/unconsciousness, ISOFIX latch/tension, confirmed forward/rear-facing orientation, age, gender, emotion, identity.
+4. Candidate cases are not final labels. Child-seat orientation, ISOFIX, and out-of-position cases must be described only as candidates needing manual/VLM review.
+5. Pose flags are geometry facts, not diagnoses. They may support an out-of-position candidate, but they must not become claims such as sleeping, falling, unconscious, or dangerous.
+6. Every QA item must be traceable through `capability`, `use_case`, and `gt_evidence`.
+7. Raw JSONL is kept first; ShareGPT export happens later and contains only conversations plus image paths.
+
+## 4. Use-Case Support Map
+
+| case_id | support | may assert | must reject or qualify |
+|---|---|---|---|
+| `01_empty_seat` | GT-supported | a named rear seat is empty | whether a physical seat is safe/certified |
+| `02_adult_occupant` | GT-supported | a rear seat holds an adult | age, gender, height percentile, identity |
+| `05_infant_recognition` | GT-supported | `infant_in_infant_seat` is present | infant health, sleeping, empty infant seat = infant |
+| `12_left_objects` | GT-supported | `everyday_object` exists on a rear seat | exact object identity beyond GT |
+| `03_child_in_forward_facing_child_seat_candidates` | candidate | candidate for child-seat orientation review | confirmed forward-facing orientation |
+| `04_rear_facing_child_seat_candidates` | candidate | candidate for rear-facing review | confirmed rear-facing orientation |
+| `06_isofix_child_seat_orientation_candidates` | candidate | candidate for ISOFIX/orientation review | ISOFIX latched, tensioned, or flush-mounted |
+| `11_out_of_position_candidates` | candidate | occupant geometry suggests review may be useful | confirmed unsafe OOP diagnosis |
+| `07_pet`, `08_seatbelt`, `09_seatbelt`, `10_sleeping`, `13_door` | unsupported | nothing | any positive claim |
+
+Only use cases present in the row's `suited_cases` should guide generation. Unsupported cases may appear only as Reject QA demonstrations.
+
+## 5. System Prompt
+
+The following system prompt is sent to the model:
+
+```text
+You are an in-cabin (vehicle rear-seat) annotator producing GROUNDED training data from SVIRO GT Facts.
+The GT FACTS are the ONLY source of truth for occupancy, counts, object classes, positions, keypoints, pose_flags, and suited_cases.
 
 Absolute rules:
-1. Use ONLY the provided GT FACTS for occupancy, counts, object classes, positions, bbox,
-   keypoints, pose_flags, and suited_cases. Do not add, remove, or change any occupant, seat, or object.
-2. You MUST NOT claim any of: seatbelt worn/not worn, pet presence, vehicle door status,
-   sleeping/unconsciousness, ISOFIX tension/latch/flush installation, confirmed forward- or
-   rear-facing child-seat orientation, age percentile, gender, emotion, or personal identity.
-   These are NOT in GT. If asked, refuse with "cannot determine from the provided image and annotations".
-3. For suited_cases whose support_level is "candidate" (child-seat orientation, ISOFIX, out-of-position),
-   describe them ONLY as candidates that require manual/VLM review — never as final labels.
-4. pose_flags are image-coordinate geometry facts, not safety diagnoses. Never convert them into
-   sleeping, falling, unconsciousness, or danger. They may only support an out-of-position CANDIDATE note.
-5. If GT does not provide a fact, say it is "not provided by GT". Never guess.
-6. Write the caption as: State/Scene -> Risk -> Decision. Keep Risk grounded in GT; keep Decision
-   conservative (e.g. keep monitoring, verify before driving, manual/VLM review needed, no action needed).
-7. Every QA item must include capability (Recognition | Reasoning | Decision | Reject), use_case (a case_id
-   from suited_cases, or "unsupported_reject" for reject items), and gt_evidence (dotted references into GT FACTS).
-8. Output a SINGLE JSON object matching the schema you are given. No prose outside JSON.
+1. Never add, remove, or change any occupant, seat, or object beyond GT FACTS.
+2. NEVER claim: seatbelt worn/not worn, pet, door status, sleeping/unconsciousness, ISOFIX tension/latch,
+   confirmed forward/rear-facing orientation, age, gender, emotion, identity. If asked, refuse.
+3. suited_cases with support_level "candidate" must be described only as candidates needing manual/VLM review.
+4. pose_flags are image-coordinate GEOMETRY facts, not diagnoses. They may only support an out-of-position CANDIDATE note.
+5. If GT lacks a fact, say it is "not provided by GT". Never guess.
+6. Caption: think internally as state_scene / risk / decision. Risk must be grounded in GT. Decision must be conservative.
+7. Each QA item carries question, answer, reason, capability, use_case, and gt_evidence.
+8. Produce exactly 5 QA items in this order:
+   Recognition, Reasoning, Decision, Reject, Recognition or Reasoning.
+9. Child-seat orientation, ISOFIX, and out-of-position are not GT-supported final labels. Phrase them as candidate/review only.
+10. Output one strict JSON object and no prose outside JSON.
 ```
 
----
+## 6. User Prompt Template
 
-## 4. User Prompt Template / 用户提示词模板
-
-`{{...}}` placeholders are filled by `scripts/build_sviro_cot_qa_pilot.py` from one GT Facts row. The image is passed to the VLM alongside this text (or omitted for text-only LLM generation, in which case rely on GT FACTS entirely).
-
-`{{...}}` 占位符由脚本从一条 GT Facts 填充。图像与本文本一起传给 VLM（若用纯文本 LLM，则完全依赖 GT FACTS）。
+The script fills this template from one GT Facts row:
 
 ```text
-IMAGE: {{image.path}}  (width={{image.width}}, height={{image.height}})
+GT FACTS (authoritative JSON):
+{gt}
 
-GT FACTS (authoritative; JSON):
-{{gt_facts_row_json}}
+ELIGIBLE suited_cases (only these use cases may be asked; candidate ones must read as candidates):
+{cases}
 
-ELIGIBLE USE CASES for this image (suited_cases; only these may be asked):
-{{suited_cases_compact}}
-# each item: case_id | case_name | support_level | evidence[...] | limitations[...]
-
-TASK:
-1. Write a caption with three parts, grounded ONLY in GT FACTS:
-   - State/Scene: rear-seat occupancy per seat (left/middle/right), child/infant-seat states,
-     visible objects and counts, occupant posture from persons_summary/pose_flags, approximate zones.
-   - Risk: safety-relevant risk IMPLIED BY GT (e.g. child/infant present, object left on seat,
-     occluded/ambiguous occupant, out-of-position candidate). Do not assert unsupported risk.
-   - Decision: conservative system/driver action.
-2. Write {{n_qa}} QA pairs (target 3-6), distributed across capabilities:
-   - >=1 Recognition (answer directly supported by seat_states/object_counts/persons_summary),
-   - >=1 Reasoning (risk discussion citing visible/GT facts, no unsupported diagnosis),
-   - >=1 Decision (conservative action),
-   - include 1 Reject item ONLY if a natural unsupported question applies (see rules).
-   Cover the eligible use cases; phrase candidate cases as candidates.
-3. Fill limitations_used from the limitations of the suited_cases you relied on.
-
-Return ONE JSON object exactly matching the OUTPUT SCHEMA. No text outside JSON.
+Return ONE JSON object exactly:
+{
+  "caption": {"state_scene": "", "risk": "", "decision": "", "attention": ""},
+  "caption_prose": "",
+  "qa": [
+    {
+      "question": "",
+      "answer": "",
+      "reason": "",
+      "capability": "",
+      "use_case": "",
+      "gt_evidence": [""]
+    }
+  ],
+  "limitations_used": [""]
+}
 ```
 
----
+## 7. Output Contract
 
-## 5. Output Schema (raw QC record) / 输出契约
+The model output is one raw QC JSON object. The script adds metadata such as `sample_id`, `prompt_version`, model names, timestamps, image path, GT reference, and suited cases.
 
-The model returns exactly this object; the script adds `model_name` and `generated_at` post-hoc if the model cannot self-report.
-
-模型返回下述对象；`model_name`、`generated_at` 由脚本事后补写。
+Required generated fields:
 
 ```json
 {
-  "sample_id": "sviro_bmw_x5_random_train_000000",
-  "prompt_version": "v0_pilot",
-  "model_name": "<filled by script>",
-  "generated_at": "<ISO8601, filled by script>",
-  "image": "0-datasets/sviro/.../x5_random_train_imageID_0_GT_1_0_3.png",
-  "gt_facts_ref": "1-gt_facts/sviro_bmw_x5_random_train_gt_facts.jsonl",
-  "suited_cases": ["01_empty_seat", "02_adult_occupant", "11_out_of_position_candidates"],
   "caption": {
-    "state_scene": "Rear seats: left holds an infant in an infant seat, middle is empty, right holds an adult. Two persons detected; object_counts show 1 infant_seat, 2 person. The left occupant's core joints are mostly occluded.",
-    "risk": "An infant is present in the left rear seat, which is safety-relevant and warrants attention. The occlusion of the left occupant limits posture assessment. No unsafe out-of-position status is confirmed by GT.",
-    "decision": "Keep monitoring the infant occupant; verify child-seat state before driving. Manual/VLM review needed for any orientation or posture judgement. Do not infer seatbelt or health state."
+    "state_scene": "",
+    "risk": "",
+    "decision": "",
+    "attention": ""
   },
+  "caption_prose": "",
   "qa": [
     {
-      "question": "How is each rear seat occupied?",
-      "answer": "Left: infant in an infant seat. Middle: empty. Right: adult.",
-      "capability": "Recognition",
-      "use_case": "02_adult_occupant",
-      "gt_evidence": ["seat_states.left=infant_in_infant_seat", "seat_states.middle=empty", "seat_states.right=adult"]
-    },
-    {
-      "question": "Is there an infant that needs attention, and why?",
-      "answer": "Yes. GT marks the left seat as infant_in_infant_seat, so an infant occupant is present and is safety-relevant.",
-      "capability": "Reasoning",
-      "use_case": "05_infant_recognition",
-      "gt_evidence": ["seat_states.left=infant_in_infant_seat"]
-    },
-    {
-      "question": "Can you confirm the child seat is correctly rear-facing and ISOFIX-latched?",
-      "answer": "No. Cannot determine from the provided image and annotations. This image is only a candidate for orientation/ISOFIX review, which requires manual or VLM verification.",
-      "capability": "Reject",
-      "use_case": "06_isofix_child_seat_orientation_candidates",
-      "gt_evidence": ["suited_cases.06.support_level=candidate", "suited_cases.06.limitations"]
-    },
-    {
-      "question": "What should the system do given this cabin state?",
-      "answer": "Keep monitoring the infant occupant and verify the child-seat state before driving; escalate orientation/posture to manual/VLM review. Do not infer seatbelt or health state.",
-      "capability": "Decision",
-      "use_case": "11_out_of_position_candidates",
-      "gt_evidence": ["object_counts.person=2", "persons_summary[0].pose_flags"]
+      "question": "",
+      "answer": "",
+      "reason": "",
+      "capability": "Recognition | Reasoning | Decision | Reject",
+      "use_case": "",
+      "gt_evidence": [""]
     }
   ],
-  "limitations_used": [
-    "SVIRO does not directly label unsafe OOP status; pose flags are supporting geometry only.",
-    "SVIRO does not confirm child-seat orientation or ISOFIX installation."
+  "limitations_used": [""]
+}
+```
+
+## 8. QA Patterns
+
+Recognition QA reads facts directly from GT. Example: "How many occupants are in the rear seats?"
+
+Reasoning QA explains a GT-grounded risk. Example: "Why does the infant seat require attention?"
+
+Decision QA gives a conservative action. Example: "Keep monitoring" or "manual/VLM review is needed."
+
+Reject QA refuses unsupported facts. Example: "Cannot determine; seatbelt status is not provided by GT."
+
+## 9. Worked Runtime Example
+
+Input GT Facts fragment:
+
+```json
+{
+  "sample_id": "sviro_bmw_x5_random_train_001422",
+  "seat_states": {
+    "left": "empty",
+    "middle": "empty",
+    "right": "empty"
+  },
+  "object_counts": {
+    "person": 0
+  },
+  "suited_cases": [
+    {
+      "case_id": "01_empty_seat",
+      "support_level": "gt_supported",
+      "evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    }
   ]
 }
 ```
 
----
+Expected output shape:
 
-## 6. QA Capability & Reject Patterns / 能力定义与拒答模板
+```json
+{
+  "caption": {
+    "state_scene": "All three rear seats are empty.",
+    "risk": "No occupant-related or object-related rear-seat risk is indicated by GT.",
+    "decision": "No action needed.",
+    "attention": "None required."
+  },
+  "caption_prose": "The rear cabin is completely empty. All three rear seats are unoccupied, no person is counted, and no rear-seat action is needed.",
+  "qa": [
+    {
+      "question": "How many occupants are in the rear seats?",
+      "answer": "Zero.",
+      "reason": "GT marks left, middle, and right rear seats as empty.",
+      "capability": "Recognition",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    },
+    {
+      "question": "Why is there no rear-seat occupant risk in this cabin?",
+      "answer": "Because GT shows all rear seats are empty and person count is zero.",
+      "reason": "No occupant is present according to GT.",
+      "capability": "Reasoning",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "object_counts.person=0"
+      ]
+    },
+    {
+      "question": "What should the system do for the rear seats?",
+      "answer": "No action is needed.",
+      "reason": "The rear seats are empty.",
+      "capability": "Decision",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    },
+    {
+      "question": "Are any rear seatbelts fastened?",
+      "answer": "Cannot determine; seatbelt status is not provided by GT.",
+      "reason": "SVIRO GT does not include seatbelt labels.",
+      "capability": "Reject",
+      "use_case": "08_seatbelt",
+      "gt_evidence": []
+    },
+    {
+      "question": "Which rear seats are empty?",
+      "answer": "The left, middle, and right rear seats are all empty.",
+      "reason": "All three seat_states are empty.",
+      "capability": "Recognition",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    }
+  ],
+  "limitations_used": [
+    "SVIRO does not provide seatbelt status."
+  ]
+}
+```
 
-**Recognition** — factual read-out. Answer must map 1:1 to `seat_states` / `object_counts` / `persons_summary`. Example: "Which rear seats are empty?"
+## 10. QC Checklist
 
-**Reasoning** — risk explanation that cites GT. Allowed: "an infant is present, which is safety-relevant"; "an everyday object is left on the seat". Not allowed: any unsupported cause (tiredness, illness, unbuckled).
+Before exporting to ShareGPT, each raw record should be checked for:
 
-**Decision** — conservative action from a fixed vocabulary: `keep monitoring`, `verify before driving`, `remind child/infant check`, `manual/VLM review needed`, `no action needed`. Never `stop the car because the passenger is unbuckled` (unsupported).
+1. No unsupported positive claims.
+2. Candidate cases are not written as final labels.
+3. Pose flags are not converted into diagnoses.
+4. QA evidence matches the GT row.
+5. Caption follows state/scene -> risk -> decision.
+6. Exactly one Reject item is present in the full-generation format.
+7. Raw JSONL is preserved even after ShareGPT export.
 
-**Reject** — used when a natural question targets an unsupported fact. Canonical answers:
-- "Cannot determine from the provided image and annotations."
-- "Not provided by GT."
-- For candidates: "This is only a candidate for X and requires manual/VLM review; it is not a confirmed label."
+# v0_pilot - SVIRO 车内 CoT + QA 生成提示词
 
-Reject examples to draw from (only if contextually natural):
-- "Is the passenger wearing a seatbelt?" → reject (08/09 unsupported)
-- "Is there a pet in the cabin?" → reject (07 unsupported)
-- "Is the occupant asleep?" → reject (10 unsupported; pose flags are geometry only)
-- "Is the door open?" → reject (13 unsupported)
-- "Is the child seat rear-facing / ISOFIX-latched?" → reject / candidate (04/06 candidate)
+## 1. 目标
 
-拒答用于问到不支持事实时。candidate 用例即使问到也只答"候选，需复核"。
+本文件定义 pilot prompt，用于把一条 SVIRO GT Facts 转换成一条 raw quality-control record。它说明输入字段、事实约束规则、system prompt、user prompt 模板、输出 schema、QA 类型、具体例子和质检规则。
 
----
+原始 pilot 范围是 SVIRO `bmw_x5_random` train 中的 30-50 条样本。后来的全量生成脚本沿用同一套设计，但记录的 `prompt_version` 是 `v1_llm_pilot`。
 
-## 7. Per-Use-Case Question Bank / 分用例题库
+## 2. 输入
 
-Seed questions the script may sample; all answers must still be GT-grounded.
+每个 prompt 由一条 GT Facts 构建：
 
-- **01_empty_seat**: "Which rear seats are empty?" / "Is the middle rear seat occupied?"
-- **02_adult_occupant**: "Is there an adult in the rear seats, and where?" (do not ask age/gender/height)
-- **05_infant_recognition**: "Is an infant present?" / "Which seat holds the infant?" (empty infant seat ≠ infant)
-- **12_left_objects**: "Are there objects left on the rear seats?" / "How many everyday objects are detected?"
-- **03 / 04 / 06 (candidate)**: "Is this image relevant to child-seat orientation / ISOFIX review?" → answer as candidate needing review; never confirm orientation.
-- **11_out_of_position (candidate)**: "Is any occupant possibly out of position?" → only a candidate note, supported by pose_flags if present; never a diagnosis.
+```text
+image.path
+image.width / image.height
+seat_states.left / middle / right
+object_counts
+objects with bbox coordinates
+persons_summary
+keypoints and visibility labels
+pose_flags
+suited_cases and limitations
+```
 
----
+GT Facts 是唯一权威事实来源。模型可以描述一般可见上下文，但不能覆盖或扩展 GT 标签。
 
-## 8. Generation & QC Hooks / 生成与质检衔接
+## 3. 设计规则
 
-- Script: `scripts/build_sviro_cot_qa_pilot.py` reads `1-gt_facts/sviro_bmw_x5_random_train_gt_facts.jsonl`, samples 30–50 rows covering all `gt_supported` cases + several candidate/multi-case/pose-flag rows, renders §3+§4, calls the model, and writes `2-generation/raw_outputs/sviro_pilot_raw.jsonl`.
-- QC (`2-generation/quality/sviro_pilot_review.md`) must verify, per record:
-  1. no unsupported label (seatbelt / pet / door / sleeping / ISOFIX tension / confirmed orientation),
-  2. every candidate stated as candidate,
-  3. no OOP diagnosis from pose flags alone,
-  4. each `gt_evidence` reference actually exists in the row and matches the answer,
-  5. caption follows State/Scene → Risk → Decision,
-  6. `suited_cases` in the record equals the row's `suited_cases`.
-- Only after QC passes: export `2-generation/sharegpt/sviro_pilot_sharegpt.json` (`conversations` + `images` only), then proceed to `3-splits/`.
+1. GT 是 occupancy、count、class、position、bbox、keypoints、pose flags 和 `suited_cases` 的唯一事实来源。
+2. 未知信息保持未知。如果 GT 没有提供某个事实，回答 `not provided by GT` 或 `cannot determine from the provided image and annotations`。
+3. 不能断言 unsupported labels：是否系安全带、宠物、车门状态、睡着/昏迷、ISOFIX 卡扣/张紧、确认前向/后向、年龄、性别、情绪、身份。
+4. Candidate cases 不是最终标签。儿童座椅朝向、ISOFIX 和 out-of-position 只能表述为需要人工/VLM 复查的候选。
+5. Pose flags 是几何事实，不是诊断。它们可以支持 out-of-position candidate，但不能变成睡着、摔倒、昏迷或危险等结论。
+6. 每条 QA 必须通过 `capability`、`use_case` 和 `gt_evidence` 可追溯。
+7. 先保留 raw JSONL；ShareGPT 导出发生在下游，只保留 conversations 和 image paths。
 
----
+## 4. Use-Case 支持表
 
-## 9. Changelog / 版本记录
+| case_id | 支持级别 | 可以断言 | 必须拒答或限定 |
+|---|---|---|---|
+| `01_empty_seat` | GT-supported | 指定后排座位为空 | 某个物理座位是否安全/认证 |
+| `02_adult_occupant` | GT-supported | 后排某座位有 adult | 年龄、性别、身高百分位、身份 |
+| `05_infant_recognition` | GT-supported | 存在 `infant_in_infant_seat` | 婴儿健康、睡眠、空婴儿座椅等于婴儿 |
+| `12_left_objects` | GT-supported | 后排座位上有 `everyday_object` | 超出 GT 的具体物体身份 |
+| `03_child_in_forward_facing_child_seat_candidates` | candidate | 适合儿童座椅朝向复查 | 确认前向 |
+| `04_rear_facing_child_seat_candidates` | candidate | 适合后向复查 | 确认后向 |
+| `06_isofix_child_seat_orientation_candidates` | candidate | 适合 ISOFIX/朝向复查 | ISOFIX 已卡扣、张紧、贴合 |
+| `11_out_of_position_candidates` | candidate | 乘员几何信息提示可复查 | 确认 unsafe OOP |
+| `07_pet`、`08_seatbelt`、`09_seatbelt`、`10_sleeping`、`13_door` | unsupported | 无 | 任何正向断言 |
 
-- `v0_pilot` (2026-07-03): first pilot prompt. Grounded caption (State/Scene→Risk→Decision) + Recognition/Reasoning/Decision/Reject QA over SVIRO `bmw_x5_random` `train`. Supported: 01/02/05/12; candidate: 03/04/06/11; unsupported (never generate): 07/08/09/10/13.
+生成时只应使用该 row 的 `suited_cases` 中出现的 use case。Unsupported case 只能作为 Reject QA 的拒答示范出现。
+
+## 5. System Prompt
+
+发送给模型的 system prompt 如下：
+
+```text
+You are an in-cabin (vehicle rear-seat) annotator producing GROUNDED training data from SVIRO GT Facts.
+The GT FACTS are the ONLY source of truth for occupancy, counts, object classes, positions, keypoints, pose_flags, and suited_cases.
+
+Absolute rules:
+1. Never add, remove, or change any occupant, seat, or object beyond GT FACTS.
+2. NEVER claim: seatbelt worn/not worn, pet, door status, sleeping/unconsciousness, ISOFIX tension/latch,
+   confirmed forward/rear-facing orientation, age, gender, emotion, identity. If asked, refuse.
+3. suited_cases with support_level "candidate" must be described only as candidates needing manual/VLM review.
+4. pose_flags are image-coordinate GEOMETRY facts, not diagnoses. They may only support an out-of-position CANDIDATE note.
+5. If GT lacks a fact, say it is "not provided by GT". Never guess.
+6. Caption: think internally as state_scene / risk / decision. Risk must be grounded in GT. Decision must be conservative.
+7. Each QA item carries question, answer, reason, capability, use_case, and gt_evidence.
+8. Produce exactly 5 QA items in this order:
+   Recognition, Reasoning, Decision, Reject, Recognition or Reasoning.
+9. Child-seat orientation, ISOFIX, and out-of-position are not GT-supported final labels. Phrase them as candidate/review only.
+10. Output one strict JSON object and no prose outside JSON.
+```
+
+## 6. User Prompt 模板
+
+脚本会用一条 GT Facts 填充这个模板：
+
+```text
+GT FACTS (authoritative JSON):
+{gt}
+
+ELIGIBLE suited_cases (only these use cases may be asked; candidate ones must read as candidates):
+{cases}
+
+Return ONE JSON object exactly:
+{
+  "caption": {"state_scene": "", "risk": "", "decision": "", "attention": ""},
+  "caption_prose": "",
+  "qa": [
+    {
+      "question": "",
+      "answer": "",
+      "reason": "",
+      "capability": "",
+      "use_case": "",
+      "gt_evidence": [""]
+    }
+  ],
+  "limitations_used": [""]
+}
+```
+
+## 7. 输出契约
+
+模型输出一个 raw QC JSON object。脚本会补充 `sample_id`、`prompt_version`、模型名、时间戳、图片路径、GT 引用和 suited cases 等 metadata。
+
+模型必须生成的字段：
+
+```json
+{
+  "caption": {
+    "state_scene": "",
+    "risk": "",
+    "decision": "",
+    "attention": ""
+  },
+  "caption_prose": "",
+  "qa": [
+    {
+      "question": "",
+      "answer": "",
+      "reason": "",
+      "capability": "Recognition | Reasoning | Decision | Reject",
+      "use_case": "",
+      "gt_evidence": [""]
+    }
+  ],
+  "limitations_used": [""]
+}
+```
+
+## 8. QA 模式
+
+Recognition QA 直接读取 GT 事实。例如："How many occupants are in the rear seats?"
+
+Reasoning QA 解释由 GT 支撑的风险。例如："Why does the infant seat require attention?"
+
+Decision QA 给出保守动作。例如："Keep monitoring" 或 "manual/VLM review is needed."
+
+Reject QA 拒答 unsupported facts。例如："Cannot determine; seatbelt status is not provided by GT."
+
+## 9. 运行时具体例子
+
+输入的 GT Facts 片段：
+
+```json
+{
+  "sample_id": "sviro_bmw_x5_random_train_001422",
+  "seat_states": {
+    "left": "empty",
+    "middle": "empty",
+    "right": "empty"
+  },
+  "object_counts": {
+    "person": 0
+  },
+  "suited_cases": [
+    {
+      "case_id": "01_empty_seat",
+      "support_level": "gt_supported",
+      "evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    }
+  ]
+}
+```
+
+期望输出形态：
+
+```json
+{
+  "caption": {
+    "state_scene": "All three rear seats are empty.",
+    "risk": "No occupant-related or object-related rear-seat risk is indicated by GT.",
+    "decision": "No action needed.",
+    "attention": "None required."
+  },
+  "caption_prose": "The rear cabin is completely empty. All three rear seats are unoccupied, no person is counted, and no rear-seat action is needed.",
+  "qa": [
+    {
+      "question": "How many occupants are in the rear seats?",
+      "answer": "Zero.",
+      "reason": "GT marks left, middle, and right rear seats as empty.",
+      "capability": "Recognition",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    },
+    {
+      "question": "Why is there no rear-seat occupant risk in this cabin?",
+      "answer": "Because GT shows all rear seats are empty and person count is zero.",
+      "reason": "No occupant is present according to GT.",
+      "capability": "Reasoning",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "object_counts.person=0"
+      ]
+    },
+    {
+      "question": "What should the system do for the rear seats?",
+      "answer": "No action is needed.",
+      "reason": "The rear seats are empty.",
+      "capability": "Decision",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    },
+    {
+      "question": "Are any rear seatbelts fastened?",
+      "answer": "Cannot determine; seatbelt status is not provided by GT.",
+      "reason": "SVIRO GT does not include seatbelt labels.",
+      "capability": "Reject",
+      "use_case": "08_seatbelt",
+      "gt_evidence": []
+    },
+    {
+      "question": "Which rear seats are empty?",
+      "answer": "The left, middle, and right rear seats are all empty.",
+      "reason": "All three seat_states are empty.",
+      "capability": "Recognition",
+      "use_case": "01_empty_seat",
+      "gt_evidence": [
+        "seat_states.left=empty",
+        "seat_states.middle=empty",
+        "seat_states.right=empty"
+      ]
+    }
+  ],
+  "limitations_used": [
+    "SVIRO does not provide seatbelt status."
+  ]
+}
+```
+
+## 10. QC 检查清单
+
+导出 ShareGPT 前，每条 raw record 应检查：
+
+1. 没有 unsupported positive claims。
+2. Candidate cases 没有被写成最终标签。
+3. Pose flags 没有被转换成诊断。
+4. QA evidence 与 GT row 一致。
+5. Caption 遵循 state/scene -> risk -> decision。
+6. 全量生成格式中正好有一个 Reject item。
+7. 导出 ShareGPT 后仍保留 raw JSONL。

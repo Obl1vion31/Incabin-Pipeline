@@ -1,27 +1,25 @@
-# 5-evaluation / 评测
+# 5-evaluation
 
-This stage will store frozen-test predictions, metrics, judge scores, and model-version comparisons.
+This folder stores the frozen-test benchmark, prediction files, and evaluation script.
 
-本阶段后续保存 frozen-test 预测、指标、judge 分数和模型版本对比。
+```text
+frozen_benchmark.jsonl
+results_base.jsonl
+results_lora.jsonl
+eval_qwen_vl.py
+```
 
-## Current Status / 当前状态
+For detailed metrics and interpretation, see the evaluation section in `6-docs/HANDOFF_STATUS_zh.md`.
 
-No formal frozen-test evaluation has started yet.
+# 5-evaluation / 评估阶段
 
-目前还没有开始正式 frozen-test 评测。
+本目录保存 frozen-test benchmark、预测文件和评估脚本。
 
-## Inputs Later / 后续输入
+```text
+frozen_benchmark.jsonl
+results_base.jsonl
+results_lora.jsonl
+eval_qwen_vl.py
+```
 
-- Frozen test indexes from `3-splits/`.
-- Model predictions from base and fine-tuned versions.
-- GT-supported evaluation QA.
-
-## Boundary / 边界
-
-- Split design belongs to `3-splits/`.
-- Training logs belong to `4-training/`.
-- Evaluation results belong here.
-
-- split 设计放在 `3-splits/`。
-- 训练日志放在 `4-training/`。
-- 评测结果放在这里。
+详细指标和解读见 `6-docs/HANDOFF_STATUS_zh.md` 的评估部分。
