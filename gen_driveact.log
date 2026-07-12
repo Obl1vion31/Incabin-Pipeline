@@ -6,3 +6,26 @@ nohup: ignoring input
 [5/3181] driveact_acol_rgb_VP15-2_000122 qc=['candidate_not_flagged']
 [6/3181] driveact_acol_rgb_VP6-2_000269 qc=PASS
 [7/3181] driveact_acol_rgb_VP10-1_000003 qc=PASS
+[8/3181] driveact_acol_rgb_VP7-1_000333 qc=PASS
+[9/3181] driveact_acol_rgb_VP14-1_000299 qc=PASS
+[10/3181] driveact_acol_rgb_VP8-2_000390 qc=PASS
+[11/3181] driveact_acol_rgb_VP3-2_000235 qc=PASS
+[12/3181] driveact_acol_rgb_VP14-1_000375 qc=PASS
+[13/3181] driveact_acol_rgb_VP8-1_000208 qc=RuntimeError: APITimeoutError: Request timed out. | raw[:120]=''
+[14/3181] driveact_acol_rgb_VP13-1_000511 qc=PASS
+[15/3181] driveact_acol_rgb_VP8-2_000033 qc=['bad_evidence']
+[16/3181] driveact_acol_rgb_VP1-2_000477 qc=PASS
+[17/3181] driveact_acol_rgb_VP11-1_000065 qc=PASS
+[18/3181] driveact_acol_rgb_VP15-2_000130 qc=PASS
+[19/3181] driveact_acol_rgb_VP13-2_000008 qc=PASS
+[20/3181] driveact_acol_rgb_VP12-2_000493 qc=PASS
+[21/3181] driveact_acol_rgb_VP3-2_000281 qc=PASS
+[22/3181] driveact_acol_rgb_VP2-2_000044 qc=PASS
+[23/3181] driveact_acol_rgb_VP10-2_000267 qc=PASS
+[24/3181] driveact_acol_rgb_VP15-1_000195 qc=PASS
+[25/3181] driveact_acol_rgb_VP13-2_000112 qc=PASS
+[26/3181] driveact_acol_rgb_VP14-2_000222 qc=['candidate_not_flagged']
+[27/3181] driveact_acol_rgb_VP3-1_000166 qc=PASS
+[28/3181] driveact_acol_rgb_VP15-1_000392 qc=PASS
+[29/3181] driveact_acol_rgb_VP7-1_000327 qc=['candidate_not_flagged']
+[30/3181] driveact_acol_rgb_VP13-2_000162 qc=PASS
