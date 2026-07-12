@@ -3,3 +3,6 @@ nohup: ignoring input
 [2/3181] driveact_acol_rgb_VP4-1_000114 qc=PASS
 [3/3181] driveact_acol_rgb_VP2-1_000315 qc=PASS
 [4/3181] driveact_acol_rgb_VP5-2_000233 qc=['candidate_not_flagged']
+[5/3181] driveact_acol_rgb_VP15-2_000122 qc=['candidate_not_flagged']
+[6/3181] driveact_acol_rgb_VP6-2_000269 qc=PASS
+[7/3181] driveact_acol_rgb_VP10-1_000003 qc=PASS
