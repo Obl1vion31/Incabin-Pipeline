@@ -1,23 +1,19 @@
 # 1-gt_facts
 
-This folder stores normalized semantic facts converted from raw SVIRO annotations.
+This folder stores normalized semantic facts by dataset. Shared outer fields are kept similar across datasets, while dataset-specific facts stay in their own fields.
 
 ```text
 GT_FACTS_SCHEMA.md
-sviro_bmw_x5_random_train_gt_facts.jsonl
-sviro_bmw_x5_random_train_gt_facts_report.md
-use_case_buckets/
-use_case_buckets_report.md
+sviro/
+driveact/
 ```
 
 # 1-gt_facts / 统一真值事实
 
-本目录保存从 SVIRO 原始标注转换得到的标准化语义事实。
+本目录按数据集保存标准化语义事实。不同数据集尽量保持共同外层字段一致，但各自真实拥有的事实字段分开保存，避免伪造不存在的标注。
 
 ```text
 GT_FACTS_SCHEMA.md
-sviro_bmw_x5_random_train_gt_facts.jsonl
-sviro_bmw_x5_random_train_gt_facts_report.md
-use_case_buckets/
-use_case_buckets_report.md
+sviro/
+driveact/
 ```

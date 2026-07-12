@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--image-root", default="", help="prefix for image paths (e.g. instance project root)")
     ap.add_argument("--split-file", default=None, help="3-splits/split_assignment.jsonl")
     ap.add_argument("--splits", default="train,val_dev", help="comma splits to include in ShareGPT")
+    ap.add_argument("--trust-qc", action="store_true",
+                    help="filter on each record's own qc.passed instead of SVIRO content rules (use for DriveAct)")
     args = ap.parse_args()
     recs = [json.loads(l) for l in open(args.raw, encoding="utf-8") if l.strip()]
     errors = [r for r in recs if r.get("error")]
@@ -90,7 +92,10 @@ def main():
         ok = [r for r in ok if amap.get(r["sample_id"]) in inc]
     clean, flagged = [], []
     for r in ok:
-        iss = content_issues(r)
+        if args.trust_qc:
+            iss = [] if r.get("qc", {}).get("passed") else (r.get("qc", {}).get("issues") or ["qc_fail"])
+        else:
+            iss = content_issues(r)
         if iss or not (r.get("caption_prose") and r.get("qa")):
             r["_flag"] = iss or ["missing_content"]
             flagged.append(r)

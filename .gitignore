@@ -14,3 +14,6 @@ __pycache__/
 4-training/sviro_lora_v1/*.safetensors
 4-training/sviro_lora_v1/checkpoint-*/
 4-training/sviro_lora_v1/training_args.bin
+
+# Large DriveAct raw video data
+0-datasets/driveact/raw/rgb/
