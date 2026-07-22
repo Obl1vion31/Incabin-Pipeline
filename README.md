@@ -1,37 +1,29 @@
 # In-Cabin VLM Benchmark
 
-This repository contains the in-cabin VLM data pipeline for SVIRO BMW X5 Random. It is organized as numbered stages from raw data to GT Facts, generation, splits, training, evaluation, and documentation.
+This project contains the in-cabin branch of the cabin VLM benchmark. The current usable pipeline is built around SVIRO and DriveAct, with LeftInCAR being downloaded as an incoming object-detection supplement. Additional candidate datasets, such as DAD and SynDD1/SynDDE, are tracked as research inputs before they are promoted into the main pipeline.
 
-## Folder Map
-
-```text
-0-datasets/     raw SVIRO files and visual candidate views
-1-gt_facts/     normalized GT Facts and use-case bucket views
-2-generation/   prompts, raw generated QA/captions, quality outputs, ShareGPT exports
-3-splits/       train / val_dev / frozen_test indexes
-4-training/     LoRA training config, logs, adapter outputs
-5-evaluation/   frozen benchmark and model prediction results
-6-docs/         handoff notes, migration notes, source references
-scripts/        utilities for building each stage
-```
-
-For detailed methodology, read `2-generation/PLAN_COT_QA.md`, `2-generation/prompts/v0_pilot.md`, `1-gt_facts/GT_FACTS_SCHEMA.md`, `3-splits/PLAN_SPLITS.md`, and `5-evaluation/README.md`.
-
-# 车内 VLM Benchmark
-
-本仓库保存 SVIRO BMW X5 Random 的车内 VLM 数据流水线。目录按阶段编号组织，从原始数据到 GT Facts、生成、切分、训练、评估和文档。
-
-## 目录地图
+## Pipeline Map
 
 ```text
-0-datasets/     原始 SVIRO 文件和图片候选视图
-1-gt_facts/     标准化 GT Facts 和 use-case 分桶视图
-2-generation/   prompts、生成的 QA/caption raw 输出、质检输出、ShareGPT 导出
-3-splits/       train / val_dev / frozen_test 索引
-4-training/     LoRA 训练配置、日志、adapter 输出
-5-evaluation/   frozen benchmark 和模型预测结果
-6-docs/         交接说明、迁移说明、来源参考
-scripts/        构建各阶段的工具脚本
+0-datasets/     raw datasets, downloaded archives, source pages, and visual views
+1-gt_facts/     normalized facts derived from dataset annotations
+2-generation/   grounded caption/QA generation, checks, and ShareGPT exports
+3-splits/       train / val_dev / frozen_test indexes and candidate pools
+4-training/     Qwen2.5-VL LoRA configs, logs, and adapter checkpoints
+5-evaluation/   frozen benchmark files, predictions, and scoring outputs
+6-docs/         handoff notes, source references, and presentation assets
+scripts/        canonical deterministic utilities for the pipeline
 ```
 
-详细方法请看 `2-generation/PLAN_COT_QA.md`、`2-generation/prompts/v0_pilot.md`、`1-gt_facts/GT_FACTS_SCHEMA.md`、`3-splits/PLAN_SPLITS.md` 和 `5-evaluation/README.md`。
+## Current Data Lines
+
+- `sviro`: 2,000 GT fact records from seat-state labels, bounding boxes, and keypoints. Derived fields include person summaries, occupancy summaries, pose flags, and use-case buckets.
+- `driveact`: driver activity line with activity, seat-belt, door-status, and out-of-position candidate facts where available.
+- `leftincar`: incoming forgotten-object dataset. It is useful for in-cabin object presence use cases, but it is not yet merged into GT facts or ShareGPT exports.
+- `DAD`, `SynDD1/SynDDE`, and other datasets remain research candidates until access, license, and format checks are complete.
+
+## Grounding Rule
+
+Do not force every dataset into the same raw annotation schema. Keep dataset-specific grounding rules, normalize only the fields needed by downstream generation, and reject unsupported labels instead of guessing them.
+
+For generation, the shared target format is ShareGPT: caption first, followed by multi-turn QA. Frozen-test files should stay fixed once created.

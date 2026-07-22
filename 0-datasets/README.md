@@ -1,19 +1,20 @@
 # 0-datasets
 
-This folder stores raw dataset files, extracted annotation files, and visual candidate views. It is the input side of the pipeline.
+This folder stores raw datasets, downloaded archives, source pages, and visual candidate views. It is the input side of the in-cabin benchmark.
 
 ```text
-sviro/raw/                  raw archives and extracted RGB / bbox / keypoints
-sviro/manifests/            package records and schema notes
-sviro/use_case_candidates/  image-only views derived from use-case buckets
+sviro/                 SVIRO raw files, manifests, and image candidate views
+driveact/              DriveAct raw/processed files and sampled frame views
+leftincar/             LeftInCAR forgotten-object dataset; downloaded, extracted, and converted
+state_farm/            State Farm Distracted Driver Detection; raw train/test images and train CSV labels
+dad/                   DAD archives/download work area; extraction pending after missing volumes are restored
+dmd/                   Vicomtech DMD README/manifest only; full data not downloaded due source speed and space constraints
+magichub/              MagicHub DMS record only; rejected/deprioritized, raw files removed
+_incoming_research/    source pages, notes, and partial files for candidate datasets
 ```
 
-# 0-datasets / 数据集
-
-本目录保存原始数据、解压后的标注文件和图片候选视图，是流水线输入侧。
+Latest use-case analysis for imported datasets:
 
 ```text
-sviro/raw/                  原始压缩包和解压后的 RGB / bbox / keypoints
-sviro/manifests/            包记录和 schema 说明
-sviro/use_case_candidates/  从 use-case 分桶派生出的纯图片视图
+DATASET_USECASE_ANALYSIS_2026-07-20.md
 ```

@@ -2,20 +2,12 @@
 
 This folder stores validated ShareGPT-format files used by training.
 
-```text
-sviro_pilot_sharegpt.json
-sviro_train_val_sharegpt.json
-sviro_train_sharegpt.json
-dataset_info.json
-```
+The shared export structure is:
 
-# ShareGPT 导出
+1. grounded caption first,
+2. multi-turn QA after the caption,
+3. dataset/source IDs preserved for traceability.
 
-本目录保存已验证的 ShareGPT 格式文件，用于训练。
+SVIRO and DriveAct may be produced by different grounding scripts, but training exports should stay comparable at this ShareGPT layer.
 
-```text
-sviro_pilot_sharegpt.json
-sviro_train_val_sharegpt.json
-sviro_train_sharegpt.json
-dataset_info.json
-```
+Common files may include SVIRO-only pilots, SVIRO train/val exports, DriveAct exports, combined SVIRO+DriveAct exports, and `dataset_info.json`.

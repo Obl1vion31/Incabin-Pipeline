@@ -77,7 +77,10 @@ def main():
     ap.add_argument("--splits", default="train,val_dev", help="comma splits to include in ShareGPT")
     ap.add_argument("--trust-qc", action="store_true",
                     help="filter on each record's own qc.passed instead of SVIRO content rules (use for DriveAct)")
+    ap.add_argument("--soft-issues", default="candidate_not_flagged,bad_evidence",
+                    help="qc issue types treated as non-blocking under --trust-qc (benign/metadata)")
     args = ap.parse_args()
+    soft = {s.strip() for s in args.soft_issues.split(",") if s.strip()}
     recs = [json.loads(l) for l in open(args.raw, encoding="utf-8") if l.strip()]
     errors = [r for r in recs if r.get("error")]
     ok = [r for r in recs if not r.get("error")]
@@ -93,7 +96,8 @@ def main():
     clean, flagged = [], []
     for r in ok:
         if args.trust_qc:
-            iss = [] if r.get("qc", {}).get("passed") else (r.get("qc", {}).get("issues") or ["qc_fail"])
+            raw_iss = [] if r.get("qc", {}).get("passed") else (r.get("qc", {}).get("issues") or ["qc_fail"])
+            iss = [i for i in raw_iss if i.split("=")[0] not in soft]  # drop only blocking issues
         else:
             iss = content_issues(r)
         if iss or not (r.get("caption_prose") and r.get("qa")):

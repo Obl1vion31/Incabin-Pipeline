@@ -17,10 +17,17 @@ import argparse, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BENCH = os.path.join(ROOT, "5-evaluation", "frozen_benchmark.jsonl")
-BASE_MODEL = "Qwen/Qwen2.5-VL-7B-Instruct"
+BASE_MODEL = "Qwen/Qwen3-VL-8B-Instruct"
 NUMWORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 REFUSE = re.compile(r"cannot determine|can't determine|not determinable|unable|not provided|"
                     r"not (visible|shown|labeled|available)|no .*information|indetermin", re.I)
+
+
+# coarse (safety-relevant) grouping of the 6 fine occupancy categories
+COARSE = {"empty": "unoccupied", "empty_child_seat": "unoccupied", "empty_infant_seat": "unoccupied",
+          "child_in_child_seat": "child", "infant_in_infant_seat": "child",
+          "adult": "adult", "everyday_object": "object", "unknown": "unknown"}
+OCCUPANT = {"adult", "child"}
 
 
 def classify_occ(p):
@@ -54,11 +61,11 @@ def score(qtype, gt, pred):
 
 def run(args):
     import torch
-    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
+    from transformers import AutoModelForImageTextToText, AutoProcessor
     from qwen_vl_utils import process_vision_info
 
-    model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        BASE_MODEL, torch_dtype=torch.bfloat16, device_map="auto")
+    model = AutoModelForImageTextToText.from_pretrained(
+        BASE_MODEL, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter)
@@ -114,8 +121,43 @@ def compare(a, b):
             print(f"{k:12s} {ra.get(k,0):7.1f}% {rb.get(k,0):7.1f}% {rb.get(k,0)-ra.get(k,0):+7.1f}")
 
 
+def rescore(path):
+    """Re-score occupancy from a saved results file at FINE (6-way) and COARSE (safety) granularity,
+    plus the safety-critical missed-occupant / hallucinated-occupant rates. No GPU / no re-inference."""
+    import collections
+    fine_ok = fine_tot = coarse_ok = 0
+    missed = hall = 0
+    conf = collections.Counter()
+    for line in open(path, encoding="utf-8"):
+        r = json.loads(line)
+        for p in r.get("preds", []):
+            if p.get("type") != "occupancy":
+                continue
+            gt = p.get("gt")
+            predcat = classify_occ((p.get("pred") or "").lower())
+            fine_tot += 1
+            fine_ok += (predcat == gt)
+            gc, pc = COARSE.get(gt, "?"), COARSE.get(predcat, "unknown")
+            coarse_ok += (gc == pc)
+            if gc in OCCUPANT and pc not in OCCUPANT:
+                missed += 1
+            if gc not in OCCUPANT and pc in OCCUPANT:
+                hall += 1
+            if gc != pc:
+                conf[(gc, pc)] += 1
+    print(f"\n=== occupancy re-score: {path}  (n={fine_tot}) ===")
+    print(f"  FINE   (exact 6-way)      {fine_ok}/{fine_tot} = {fine_ok/fine_tot*100:.1f}%")
+    print(f"  COARSE (safety grouping)  {coarse_ok}/{fine_tot} = {coarse_ok/fine_tot*100:.1f}%")
+    print(f"  SAFETY: missed occupant   {missed} ({missed/fine_tot*100:.1f}%)   "
+          f"hallucinated occupant {hall} ({hall/fine_tot*100:.1f}%)")
+    print("  top coarse confusions (gt->pred):")
+    for (g, p), c in conf.most_common(8):
+        print(f"     {c:4d}  {g} -> {p}")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--rescore", default=None, help="re-score occupancy (fine/coarse/safety) from a results jsonl")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--tag", default="base")
     ap.add_argument("--image-root", default="/root/autodl-tmp/.autodl/Incabin")
@@ -124,7 +166,9 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=48)
     ap.add_argument("--compare", nargs=2, default=None, metavar=("BASE", "LORA"))
     args = ap.parse_args()
-    if args.compare:
+    if args.rescore:
+        rescore(args.rescore)
+    elif args.compare:
         compare(*args.compare)
     else:
         run(args)

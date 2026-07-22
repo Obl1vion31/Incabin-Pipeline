@@ -1,29 +1,38 @@
-# Scripts / 脚本
+# Scripts
 
-This folder stores deterministic utilities for scanning, conversion, validation, and export. Scripts live here; their outputs should go into the numbered pipeline folders.
+This is the canonical script folder for the in-cabin benchmark pipeline. Root-level Python files under `/root/autodl-tmp` are legacy copies and should not be used as the active entry point.
 
-本目录保存用于扫描、转换、验证和导出的确定性工具脚本。脚本统一放在这里，输出写入编号数据线目录。
+## SVIRO
 
-## Current Scripts / 当前脚本
+- `build_sviro_gt_facts.py`: builds normalized SVIRO GT facts from RGB, bbox, keypoint, and seat-state annotations.
+- `build_sviro_use_case_buckets.py`: creates traceable use-case bucket JSONL files from SVIRO GT facts.
+- `materialize_sviro_use_case_candidate_images.py`: materializes image-only candidate folders for inspection.
+- `build_sviro_cot_qa_pilot.py`: earlier deterministic/pilot caption-QA generation path.
+- `build_sviro_cot_qa_llm.py`: LLM-based grounded caption-QA generation for SVIRO.
 
-- `build_sviro_gt_facts.py`: builds SVIRO GT Facts from RGB, bbox, and keypoint annotations.
-- `build_sviro_use_case_buckets.py`: exports 13 use-case bucket views from `1-gt_facts` suited cases.
-- `materialize_sviro_use_case_candidate_images.py`: creates pure-image use-case candidate folders under `0-datasets`.
+## DriveAct
 
-- `build_sviro_gt_facts.py`：从 RGB、bbox 和 keypoint 标注构建 SVIRO GT Facts。
-- `build_sviro_use_case_buckets.py`：从 `1-gt_facts` 的 suited cases 导出 13 个 use case 候选视图。
-- `materialize_sviro_use_case_candidate_images.py`：在 `0-datasets` 下生成纯图片 use case 候选文件夹。
+- `driveact_generate_frame_samples_gt_facts.py`: generates DriveAct frame samples and GT fact records.
+- `build_driveact_cot_qa_llm.py`: LLM-based grounded caption-QA generation for DriveAct.
 
-## Rules / 规则
+## LeftInCAR
 
-- Scripts should not modify raw archives.
-- Scripts should write generated outputs to the correct numbered stage folder, such as `1-gt_facts/` or `2-generation/`.
-- Scripts must preserve traceability so generated facts or buckets can be traced back to raw files or GT Facts.
-- Any new script or changed behavior should update this README or the relevant stage README.
-- Pure-image candidate folders are views for inspection/evaluation; JSONL buckets remain the traceable evidence index.
+- `build_leftincar_gt_facts.py`: converts LeftInCAR YOLO labels into object-presence GT facts for `12_left_objects`.
 
-- 脚本不得修改原始压缩包。
-- 脚本应将生成结果写入对应编号阶段目录，例如 `1-gt_facts/` 或 `2-generation/`。
-- 脚本必须保留可追溯性，确保生成事实或分桶能追溯到 raw files 或 GT Facts。
-- 新增脚本或修改行为时，应同步更新本 README 或对应阶段 README。
-- 纯图片候选文件夹用于检查/评测；JSONL bucket 仍是可追溯的证据索引。
+## Splits, Export, And Evaluation
+
+- `build_splits.py`: builds train, validation/dev, frozen-test, and candidate split indexes.
+- `export_sharegpt_pilot.py`: exports early pilot examples into ShareGPT format.
+- `clean_and_export.py`: cleans generation outputs and exports training-format records.
+- `build_frozen_benchmark.py`: builds frozen benchmark/evaluation files.
+- `check_adversarial.py`: checks adversarial or unsupported-label cases.
+- `llm_client.py`: shared LLM API helper used by generation scripts.
+
+## Rules
+
+- Do not modify raw archives.
+- Preserve traceability from generated records back to source dataset, image/frame, and GT facts.
+- Keep dataset-specific grounding logic when raw annotations differ.
+- Reuse common outer GT-facts fields where they fit, but do not invent SVIRO-only or DriveAct-only facts for other datasets.
+- Write outputs to the matching numbered stage folder instead of the script folder.
+- Update this README when a script is added, renamed, or its behavior changes.

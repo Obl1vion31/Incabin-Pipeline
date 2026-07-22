@@ -3,21 +3,18 @@
 This folder stores prompt templates, raw generated caption/QA records, quality outputs, and ShareGPT exports.
 
 ```text
-prompts/      prompt versions and detailed prompt design
-raw_outputs/  raw and cleaned generation JSONL files
-quality/      flagged records and quality review notes
-sharegpt/     training-format ShareGPT exports
-reports/      optional generation reports
+prompts/       prompt versions and prompt design notes
+raw_outputs/   raw and cleaned generation JSONL files
+quality/       rejected, flagged, or checked records
+sharegpt/      training-format ShareGPT exports
+reports/       optional generation and quality reports
 ```
 
-# 2-generation / 生成阶段
+The generation policy is grounded-first:
 
-本目录保存 prompt 模板、生成的 caption/QA raw 记录、质检输出和 ShareGPT 导出。
+- Start from GT facts or labels.
+- Generate caption and QA from supported facts only.
+- Reject unsupported labels or claims rather than guessing.
+- Export caption first, then multi-turn QA, into the ShareGPT training format.
 
-```text
-prompts/      prompt 版本和详细 prompt 设计
-raw_outputs/  raw 和 cleaned generation JSONL 文件
-quality/      flagged 记录和质检说明
-sharegpt/     训练格式 ShareGPT 导出
-reports/      可选生成报告
-```
+SVIRO and DriveAct can use different grounding rules because their raw schemas differ. The exported training format should remain comparable.

@@ -17,3 +17,23 @@ __pycache__/
 
 # Large DriveAct raw video data
 0-datasets/driveact/raw/rgb/
+# Downloaded raw candidate datasets and temporary acquisition logs
+0-datasets/dad/raw/
+0-datasets/leftincar/raw/
+0-datasets/state_farm/raw/
+0-datasets/ticam/raw/
+0-datasets/magichub/raw/
+0-datasets/driver_behavior_dms/
+logs/
+*.log
+*.bak_*
+# Training outputs/checkpoints
+4-training/**/checkpoint-*/
+4-training/**/*.safetensors
+4-training/**/optimizer.pt
+4-training/**/scheduler.pt
+4-training/**/trainer_state.json
+4-training/**/training_args.bin
+0-datasets/dmd/raw/
+4-training/sviro_driveact_lora_v2/
+4-training/train_v2.log
