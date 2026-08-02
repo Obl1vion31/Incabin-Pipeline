@@ -1,0 +1,20 @@
+[
+  {
+    "id": "driveact_phone_call",
+    "image": "/root/autodl-tmp/.autodl/Incabin/5-evaluation/local_driveact_midframes/phone_call.jpg",
+    "title": "Driver phone call video",
+    "prompt": "What is the driver doing? Is the driver distracted? Answer briefly and mention the safety alert."
+  },
+  {
+    "id": "driveact_phone_interaction",
+    "image": "/root/autodl-tmp/.autodl/Incabin/5-evaluation/local_driveact_midframes/phone_interaction.jpg",
+    "title": "Driver phone interaction video",
+    "prompt": "What is the driver doing? Is the driver distracted? Answer briefly and mention the safety alert."
+  },
+  {
+    "id": "driveact_drinking",
+    "image": "/root/autodl-tmp/.autodl/Incabin/5-evaluation/local_driveact_midframes/drinking.jpg",
+    "title": "Driver drinking video",
+    "prompt": "What is the driver doing? Is the driver distracted? Answer briefly and mention the safety alert."
+  }
+]

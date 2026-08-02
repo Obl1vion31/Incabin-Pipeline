@@ -8,27 +8,15 @@ cd "$PROJ"
 # 0) GPU check
 nvidia-smi || { echo "No GPU — power on the instance with a 4090 first."; exit 1; }
 
-# 0b) AutoDL academic network acceleration + mirrors (fixes GitHub/HF flakiness in CN)
-source /etc/network_turbo 2>/dev/null || true
+# 0b) HF mirror for the base-model download (fast in CN; no GitHub/accel needed)
+unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true  # accel slows pip
 export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
-git config --global http.postBuffer 524288000 || true
 
-# 1) Install LLaMA-Factory (retry clone; fall back to PyPI)
-LF="$PROJ/4-training/LLaMA-Factory"
-if [ ! -f "$LF/setup.py" ]; then
-  rm -rf "$LF"
-  for i in 1 2 3; do
-    git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git "$LF" && break
-    echo "clone attempt $i failed, retrying..."; rm -rf "$LF"; sleep 3
-  done
-fi
-if [ -f "$LF/setup.py" ]; then
-  pip install -e "$LF[torch,metrics]" --break-system-packages
-else
-  echo "git clone failed — falling back to PyPI llamafactory"
-  pip install "llamafactory[torch,metrics]" --break-system-packages
-fi
-pip install "transformers>=4.49.0" qwen-vl-utils accelerate --break-system-packages
+# 1) Install LLaMA-Factory + latest transformers (Qwen3-VL needs recent versions)
+pip install -U "llamafactory[torch,metrics]" --break-system-packages
+pip install -U transformers qwen-vl-utils accelerate --break-system-packages
+# NOTE: if training reports "Cannot find valid samples" (Qwen3-VL <image> vs <|image_pad|> bug,
+#       LLaMA-Factory issue #9605), upgrade LLaMA-Factory to the newest version (or install from source).
 
 # 2) Build the TRAIN-only ShareGPT with absolute image paths (val_dev/frozen_test excluded)
 python "$PROJ/scripts/clean_and_export.py" \

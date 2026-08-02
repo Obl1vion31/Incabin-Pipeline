@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rear_occupied",
+    "image": "0-datasets/sviro/raw/bmw_x5_random/extracted/rgb/random_x5/train/RGB_wholeImage/x5_random_train_imageID_1_GT_3_0_3.png",
+    "title": "Rear-seat occupant detection",
+    "prompt": "Are there occupants in the rear seats? Answer briefly and mention the safety reminder."
+  },
+  {
+    "id": "left_object_bag_phone",
+    "image": "0-datasets/leftincar/raw/leftincar-data/images/image__0_2024-09-19_18-40-52.bmp",
+    "title": "Left-behind object reminder",
+    "prompt": "Is there any left-behind object on the seat? Answer briefly and mention the reminder."
+  },
+  {
+    "id": "driver_operating_radio",
+    "image": "0-datasets/state_farm/raw/imgs/train/c5/img_13386.jpg",
+    "title": "Driver operating radio / center console",
+    "prompt": "What is the driver doing? Is the driver distracted? Answer briefly and mention the safety alert."
+  }
+]

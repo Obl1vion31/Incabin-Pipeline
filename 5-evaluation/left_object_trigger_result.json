@@ -1,0 +1,449 @@
+{
+  "video": "5-evaluation/left-object-trigger-demo.mp4",
+  "fps": 25.0,
+  "sample_hz": 5.0,
+  "triggered": true,
+  "method": "post-exit cabin-reference differencing",
+  "timeline": [
+    {
+      "frame": 0,
+      "time_sec": 0.0,
+      "exit_score": 22.0,
+      "motion_score": 0.0,
+      "exit_phase_seen": false,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 5,
+      "time_sec": 0.2,
+      "exit_score": 22.0,
+      "motion_score": 6.874,
+      "exit_phase_seen": false,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 10,
+      "time_sec": 0.4,
+      "exit_score": 22.0,
+      "motion_score": 7.297,
+      "exit_phase_seen": false,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 15,
+      "time_sec": 0.6,
+      "exit_score": 22.0,
+      "motion_score": 12.277,
+      "exit_phase_seen": false,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 20,
+      "time_sec": 0.8,
+      "exit_score": 25.0,
+      "motion_score": 16.509,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 25,
+      "time_sec": 1.0,
+      "exit_score": 26.0,
+      "motion_score": 17.975,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 30,
+      "time_sec": 1.2,
+      "exit_score": 34.0,
+      "motion_score": 22.836,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 35,
+      "time_sec": 1.4,
+      "exit_score": 38.0,
+      "motion_score": 17.788,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 40,
+      "time_sec": 1.6,
+      "exit_score": 38.0,
+      "motion_score": 7.613,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 45,
+      "time_sec": 1.8,
+      "exit_score": 36.0,
+      "motion_score": 15.672,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 50,
+      "time_sec": 2.0,
+      "exit_score": 36.0,
+      "motion_score": 19.197,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 55,
+      "time_sec": 2.2,
+      "exit_score": 33.0,
+      "motion_score": 17.499,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 60,
+      "time_sec": 2.4,
+      "exit_score": 31.0,
+      "motion_score": 12.426,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 65,
+      "time_sec": 2.6,
+      "exit_score": 29.0,
+      "motion_score": 10.796,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 70,
+      "time_sec": 2.8,
+      "exit_score": 30.0,
+      "motion_score": 14.58,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 75,
+      "time_sec": 3.0,
+      "exit_score": 35.0,
+      "motion_score": 14.238,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 80,
+      "time_sec": 3.2,
+      "exit_score": 49.0,
+      "motion_score": 18.997,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 85,
+      "time_sec": 3.4,
+      "exit_score": 54.0,
+      "motion_score": 11.194,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 90,
+      "time_sec": 3.6,
+      "exit_score": 53.0,
+      "motion_score": 7.149,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 95,
+      "time_sec": 3.8,
+      "exit_score": 51.0,
+      "motion_score": 9.84,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 100,
+      "time_sec": 4.0,
+      "exit_score": 54.0,
+      "motion_score": 10.03,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 105,
+      "time_sec": 4.2,
+      "exit_score": 53.0,
+      "motion_score": 5.992,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 110,
+      "time_sec": 4.4,
+      "exit_score": 50.0,
+      "motion_score": 6.655,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 115,
+      "time_sec": 4.6,
+      "exit_score": 53.0,
+      "motion_score": 8.295,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 120,
+      "time_sec": 4.8,
+      "exit_score": 56.0,
+      "motion_score": 8.939,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 125,
+      "time_sec": 5.0,
+      "exit_score": 45.0,
+      "motion_score": 12.404,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 130,
+      "time_sec": 5.2,
+      "exit_score": 28.0,
+      "motion_score": 20.885,
+      "exit_phase_seen": true,
+      "quiet_count": 0,
+      "trigger_ready": false
+    },
+    {
+      "frame": 135,
+      "time_sec": 5.4,
+      "exit_score": 6.0,
+      "motion_score": 28.938,
+      "exit_phase_seen": true,
+      "quiet_count": 1,
+      "trigger_ready": false
+    },
+    {
+      "frame": 140,
+      "time_sec": 5.6,
+      "exit_score": 5.0,
+      "motion_score": 5.453,
+      "exit_phase_seen": true,
+      "quiet_count": 2,
+      "trigger_ready": true
+    },
+    {
+      "frame": 145,
+      "time_sec": 5.8,
+      "exit_score": 3.0,
+      "motion_score": 3.464,
+      "exit_phase_seen": true,
+      "quiet_count": 3,
+      "trigger_ready": false
+    },
+    {
+      "frame": 150,
+      "time_sec": 6.0,
+      "exit_score": 3.0,
+      "motion_score": 2.959,
+      "exit_phase_seen": true,
+      "quiet_count": 4,
+      "trigger_ready": false
+    },
+    {
+      "frame": 155,
+      "time_sec": 6.2,
+      "exit_score": 2.0,
+      "motion_score": 2.59,
+      "exit_phase_seen": true,
+      "quiet_count": 5,
+      "trigger_ready": false
+    },
+    {
+      "frame": 160,
+      "time_sec": 6.4,
+      "exit_score": 2.0,
+      "motion_score": 2.229,
+      "exit_phase_seen": true,
+      "quiet_count": 6,
+      "trigger_ready": false
+    },
+    {
+      "frame": 165,
+      "time_sec": 6.6,
+      "exit_score": 2.0,
+      "motion_score": 1.801,
+      "exit_phase_seen": true,
+      "quiet_count": 7,
+      "trigger_ready": false
+    },
+    {
+      "frame": 170,
+      "time_sec": 6.8,
+      "exit_score": 1.0,
+      "motion_score": 1.303,
+      "exit_phase_seen": true,
+      "quiet_count": 8,
+      "trigger_ready": false
+    },
+    {
+      "frame": 175,
+      "time_sec": 7.0,
+      "exit_score": 1.0,
+      "motion_score": 0.494,
+      "exit_phase_seen": true,
+      "quiet_count": 9,
+      "trigger_ready": false
+    },
+    {
+      "frame": 180,
+      "time_sec": 7.2,
+      "exit_score": 1.0,
+      "motion_score": 0.474,
+      "exit_phase_seen": true,
+      "quiet_count": 10,
+      "trigger_ready": false
+    },
+    {
+      "frame": 185,
+      "time_sec": 7.4,
+      "exit_score": 1.0,
+      "motion_score": 0.511,
+      "exit_phase_seen": true,
+      "quiet_count": 11,
+      "trigger_ready": false
+    },
+    {
+      "frame": 190,
+      "time_sec": 7.6,
+      "exit_score": 0.0,
+      "motion_score": 0.441,
+      "exit_phase_seen": true,
+      "quiet_count": 12,
+      "trigger_ready": false
+    },
+    {
+      "frame": 195,
+      "time_sec": 7.8,
+      "exit_score": 0.0,
+      "motion_score": 0.31,
+      "exit_phase_seen": true,
+      "quiet_count": 13,
+      "trigger_ready": false
+    },
+    {
+      "frame": 200,
+      "time_sec": 8.0,
+      "exit_score": 0.0,
+      "motion_score": 0.256,
+      "exit_phase_seen": true,
+      "quiet_count": 14,
+      "trigger_ready": false
+    },
+    {
+      "frame": 205,
+      "time_sec": 8.2,
+      "exit_score": 0.0,
+      "motion_score": 0.228,
+      "exit_phase_seen": true,
+      "quiet_count": 15,
+      "trigger_ready": false
+    },
+    {
+      "frame": 210,
+      "time_sec": 8.4,
+      "exit_score": 0.0,
+      "motion_score": 0.219,
+      "exit_phase_seen": true,
+      "quiet_count": 16,
+      "trigger_ready": false
+    },
+    {
+      "frame": 215,
+      "time_sec": 8.6,
+      "exit_score": 0.0,
+      "motion_score": 0.186,
+      "exit_phase_seen": true,
+      "quiet_count": 17,
+      "trigger_ready": false
+    },
+    {
+      "frame": 220,
+      "time_sec": 8.8,
+      "exit_score": 0.0,
+      "motion_score": 0.157,
+      "exit_phase_seen": true,
+      "quiet_count": 18,
+      "trigger_ready": false
+    },
+    {
+      "frame": 225,
+      "time_sec": 9.0,
+      "exit_score": 0.0,
+      "motion_score": 0.152,
+      "exit_phase_seen": true,
+      "quiet_count": 19,
+      "trigger_ready": false
+    },
+    {
+      "frame": 230,
+      "time_sec": 9.2,
+      "exit_score": 0.0,
+      "motion_score": 0.158,
+      "exit_phase_seen": true,
+      "quiet_count": 20,
+      "trigger_ready": false
+    },
+    {
+      "frame": 235,
+      "time_sec": 9.4,
+      "exit_score": 0.0,
+      "motion_score": 0.162,
+      "exit_phase_seen": true,
+      "quiet_count": 21,
+      "trigger_ready": false
+    }
+  ],
+  "notes": [
+    "This trigger only decides when to send a frame to the VLM.",
+    "The VLM remains responsible for the final left-object judgment."
+  ],
+  "trigger_time_sec": 5.6,
+  "trigger_frame": 140,
+  "trigger_image": "5-evaluation/left_object_trigger_frames/left_object_trigger_frame.jpg",
+  "manifest": "5-evaluation/demo_manifest_left_object_trigger.json"
+}

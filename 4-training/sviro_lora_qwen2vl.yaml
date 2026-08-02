@@ -2,7 +2,7 @@
 ### run: llamafactory-cli train 4-training/sviro_lora_qwen2vl.yaml
 
 ### model
-model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+model_name_or_path: Qwen/Qwen3-VL-8B-Instruct
 trust_remote_code: true
 
 ### method
@@ -18,7 +18,7 @@ freeze_vision_tower: true          # keep the ViT frozen — saves memory, stabi
 ### dataset
 dataset: sviro_incabin             # defined in dataset_info.json inside dataset_dir
 dataset_dir: /root/autodl-tmp/.autodl/Incabin/2-generation/sharegpt
-template: qwen2_vl
+template: qwen3_vl
 cutoff_len: 2048
 overwrite_cache: true
 preprocessing_num_workers: 8

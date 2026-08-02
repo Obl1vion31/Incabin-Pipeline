@@ -37,3 +37,6 @@ logs/
 0-datasets/dmd/raw/
 4-training/sviro_driveact_lora_v2/
 4-training/train_v2.log
+
+# Large generated DAD GT facts; keep sample/report in git
+1-gt_facts/dad/dad_ir_l2_gt_facts.jsonl
